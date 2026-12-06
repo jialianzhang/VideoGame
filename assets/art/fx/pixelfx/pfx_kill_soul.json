@@ -1,0 +1,21 @@
+{
+  "id": "pfx_kill_soul",
+  "source": "spawn/poof",
+  "cell_w": 96,
+  "cell_h": 86,
+  "cols": 6,
+  "rows": 5,
+  "count": 28,
+  "fps": 26,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 1.95,
+  "scale_mult": 1.05,
+  "offset_x": 4,
+  "offset_y": -13,
+  "pivot_u": 0.4583,
+  "pivot_v": 0.6512
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pfx_snowflake_burst",
+  "source": "ice/snowflake-burst",
+  "cell_w": 112,
+  "cell_h": 113,
+  "cols": 7,
+  "rows": 6,
+  "count": 39,
+  "fps": 24,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 2,
+  "scale_mult": 1.15,
+  "offset_x": 0,
+  "offset_y": -29.5,
+  "pivot_u": 0.5,
+  "pivot_v": 0.7611
+}

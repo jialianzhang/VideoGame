@@ -1,0 +1,21 @@
+{
+  "id": "pfx_proj_wraith",
+  "source": "shadow/necro-skulls",
+  "cell_w": 102,
+  "cell_h": 102,
+  "cols": 7,
+  "rows": 7,
+  "count": 48,
+  "fps": 18,
+  "loop": true,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 1.95,
+  "scale_mult": 1,
+  "offset_x": 1,
+  "offset_y": -3,
+  "pivot_u": 0.4902,
+  "pivot_v": 0.5294
+}

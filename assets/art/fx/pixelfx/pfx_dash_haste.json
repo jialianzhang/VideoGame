@@ -1,0 +1,21 @@
+{
+  "id": "pfx_dash_haste",
+  "source": "melee/thrust",
+  "cell_w": 161,
+  "cell_h": 69,
+  "cols": 3,
+  "rows": 5,
+  "count": 15,
+  "fps": 30,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "directional",
+  "impact_time": 0,
+  "glow_boost": 2.1,
+  "scale_mult": 1.05,
+  "offset_x": 50.5,
+  "offset_y": -0.5,
+  "pivot_u": 0.1863,
+  "pivot_v": 0.5072
+}

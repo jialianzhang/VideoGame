@@ -1,14 +1,21 @@
 {
   "id": "pfx_ice_crystal",
   "source": "ice/ice-crystal",
-  "cell_w": 53,
+  "cell_w": 54,
   "cell_h": 74,
-  "cols": 10,
-  "rows": 3,
-  "count": 30,
-  "fps": 12,
+  "cols": 8,
+  "rows": 6,
+  "count": 42,
+  "fps": 16,
   "loop": true,
   "additive": false,
-  "offset_x": 0.5,
-  "offset_y": -1
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 1.9,
+  "scale_mult": 0.95,
+  "offset_x": 0,
+  "offset_y": -3,
+  "pivot_u": 0.5,
+  "pivot_v": 0.5405
 }

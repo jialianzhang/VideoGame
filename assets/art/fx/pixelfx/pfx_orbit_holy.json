@@ -1,0 +1,21 @@
+{
+  "id": "pfx_orbit_holy",
+  "source": "projectiles/energy-disc",
+  "cell_w": 87,
+  "cell_h": 50,
+  "cols": 3,
+  "rows": 4,
+  "count": 12,
+  "fps": 26,
+  "loop": true,
+  "additive": false,
+  "has_light": true,
+  "mode": "directional",
+  "impact_time": 0,
+  "glow_boost": 2,
+  "scale_mult": 1,
+  "offset_x": -7.5,
+  "offset_y": 0,
+  "pivot_u": 0.5862,
+  "pivot_v": 0.5
+}

@@ -3,7 +3,7 @@ extends Node2D
 
 ## 暗影地砖持续伤害区域（周期对范围内敌人造成暗影 DoT，受神器 creep_can_crit 影响）
 
-const TICK_INTERVAL := 0.48
+const TICK_INTERVAL := 0.55
 const FADE_DURATION := 0.80
 
 var radius: float = 82.0
@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 	_tick_timer -= delta
 	if _tick_timer <= 0.0:
 		_tick_timer = TICK_INTERVAL
-		var tags := ["creep", "dot"]
+		var tags := ["creep", "dot", "src:shadow_creep"]
 		if not SynergyArtifactEngine.can_creep_crit():
 			tags.append("no_crit")
 		EventBus.request_aoe_damage.emit(
@@ -58,7 +58,8 @@ func _physics_process(delta: float) -> void:
 			0,
 			0.0
 		)
-	queue_redraw()
+	if is_visible_in_tree():
+		queue_redraw()
 
 
 func _draw() -> void:

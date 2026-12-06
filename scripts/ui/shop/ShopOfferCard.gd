@@ -5,6 +5,7 @@ extends PanelContainer
 
 signal buy_requested(offer_idx: int)
 signal lock_toggled(offer_idx: int)
+signal banish_requested(offer_idx: int)
 
 
 func setup(offer: ShopOffer, offer_idx: int) -> void:
@@ -21,7 +22,7 @@ func setup(offer: ShopOffer, offer_idx: int) -> void:
 
 	add_theme_stylebox_override(
 		"panel",
-		UIHelper.make_box(Color("#111727") if not offer.sold else Color("#0b0e18"), border_col, 2, 12, 16, not offer.sold)
+		UIHelper.make_box(Color(0.068, 0.092, 0.155, 0.84) if not offer.sold else Color(0.045, 0.056, 0.095, 0.72), border_col, 2, 12, 16, not offer.sold)
 	)
 
 	var v := VBoxContainer.new()
@@ -63,6 +64,7 @@ func setup(offer: ShopOffer, offer_idx: int) -> void:
 	v.add_child(desc_lbl)
 
 	var can_buy := false
+	var buy_btn_text := "购买 (%d 灵珠)" % offer.price
 	var merge_hint := ""
 	var merge_col := UIPalette.ACCENT_GOLD
 
@@ -72,7 +74,7 @@ func setup(offer: ShopOffer, offer_idx: int) -> void:
 		icon_rect.texture = SpriteLoader.get_texture(str(sp.get("icon", "")))
 		name_lbl.text = "%s  %s" % [sp.get("name", ""), UIPalette.star_text(offer.tier)]
 		name_lbl.add_theme_color_override("font_color", UIPalette.tier_color(offer.tier))
-		tag_lbl.text = "自动法术 · %s阵营 (最高5★神话)" % DataDB.get_faction_name(str(sp.get("faction", "")))
+		tag_lbl.text = "自动法术 · %s阵营 [%d]" % [DataDB.get_faction_name(str(sp.get("faction", ""))), offer_idx + 1]
 		desc_lbl.text = "%s\n伤害：%d  |  冷却：%.2fs\n%s\n%s" % [
 			sp.get("desc", ""),
 			int(td.get("damage", 0)),
@@ -80,7 +82,15 @@ func setup(offer: ShopOffer, offer_idx: int) -> void:
 			str(sp.get("awakening_desc", "")),
 			str(sp.get("mythic_desc", "")),
 		]
+		var prev := GameState.preview_spell_purchase(offer.id, offer.tier)
+		var act := str(prev.get("action", "add"))
 		can_buy = GameState.can_buy_spell(offer.id, offer.tier, offer.price)
+		if act == "maxed":
+			buy_btn_text = "已满阶 5★"
+		elif not GameState.inventory.can_accept_purchase(offer.id, offer.tier):
+			buy_btn_text = "槽位已满（需先售出）"
+		elif GameState.gold < offer.price:
+			buy_btn_text = "灵珠不足 (%d)" % offer.price
 		var hint_info := _build_spell_upgrade_hint(offer, td)
 		merge_hint = str(hint_info["text"])
 		merge_col = hint_info["color"]
@@ -90,32 +100,46 @@ func setup(offer: ShopOffer, offer_idx: int) -> void:
 		name_lbl.text = str(art.get("name", ""))
 		name_lbl.add_theme_color_override("font_color", border_col)
 		var rar := str(art.get("rarity", "common"))
-		tag_lbl.text = "被动神器 · %s" % ("史诗联动" if rar == "epic" else ("稀有" if rar == "rare" else "普通"))
+		var uniq_tag := " · 唯一" if bool(art.get("unique", false)) else " · 可叠加"
+		tag_lbl.text = "被动神器 · %s%s [%d]" % ["史诗联动" if rar == "epic" else ("稀有" if rar == "rare" else "普通"), uniq_tag, offer_idx + 1]
 		desc_lbl.text = str(art.get("desc", ""))
-		can_buy = GameState.gold >= offer.price
+		var already_unique := bool(art.get("unique", false)) and GameState.artifacts.has(offer.id)
+		can_buy = (GameState.gold >= offer.price) and not already_unique
+		if already_unique:
+			buy_btn_text = "已持有唯一神器"
+		elif GameState.gold < offer.price:
+			buy_btn_text = "灵珠不足 (%d)" % offer.price
 
 	if not merge_hint.is_empty():
-		v.add_child(UIWidgets.make_label(merge_hint, 15, merge_col))
+		v.add_child(UIWidgets.make_label(merge_hint, 14, merge_col))
 
 	var btn_h := HBoxContainer.new()
-	btn_h.add_theme_constant_override("separation", 10)
+	btn_h.add_theme_constant_override("separation", 8)
 	v.add_child(btn_h)
 
 	var buy_btn := Button.new()
 	buy_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	buy_btn.custom_minimum_size = Vector2(0, 46)
-	buy_btn.text = "购买 (%d 灵珠)" % offer.price
+	buy_btn.custom_minimum_size = Vector2(0, 44)
+	buy_btn.text = buy_btn_text
 	buy_btn.disabled = not can_buy
 	buy_btn.pressed.connect(func(): buy_requested.emit(offer_idx))
 	btn_h.add_child(buy_btn)
 
 	var lock_btn := Button.new()
-	lock_btn.custom_minimum_size = Vector2(86, 46)
+	lock_btn.custom_minimum_size = Vector2(68, 44)
 	lock_btn.text = "已锁" if offer.locked else "锁定"
 	if offer.locked:
 		lock_btn.add_theme_stylebox_override("normal", UIHelper.make_box(Color("#3a2e14"), Color("#f2c94c"), 2, 8, 6))
 	lock_btn.pressed.connect(func(): lock_toggled.emit(offer_idx))
 	btn_h.add_child(lock_btn)
+
+	var banish_btn := Button.new()
+	banish_btn.custom_minimum_size = Vector2(68, 44)
+	banish_btn.text = "禁用"
+	banish_btn.tooltip_text = "消耗 1 次禁用，本局永久移除此条目并立即补刷"
+	banish_btn.disabled = GameState.banishes_left <= 0
+	banish_btn.pressed.connect(func(): banish_requested.emit(offer_idx))
+	btn_h.add_child(banish_btn)
 
 
 func _build_spell_upgrade_hint(offer: ShopOffer, td: Dictionary) -> Dictionary:

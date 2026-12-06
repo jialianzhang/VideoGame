@@ -5,6 +5,7 @@ extends Control
 ## 组合 HudOffscreenIndicator、HudSynergyBar、HudSkillDock，实现增量刷新无节点抖动。
 
 signal fullscreen_toggle_requested()
+signal pause_requested()
 
 var arena: BattleArena
 
@@ -20,6 +21,8 @@ var _shield_label: Label
 var _gold_label: Label
 var _dash_bars: Array[ProgressBar] = []
 var _dash_status_label: Label
+var _ult_bar: ProgressBar
+var _ult_status_label: Label
 
 var _wave_label: Label
 var _biome_label: Label
@@ -46,6 +49,7 @@ func _ready() -> void:
 	EventBus.stats_changed.connect(_refresh_stats)
 	EventBus.wave_started.connect(_on_wave_started)
 	EventBus.boss_spawned.connect(_on_boss_spawned)
+	EventBus.ultimate_energy_changed.connect(_on_ultimate_energy_changed)
 
 
 func dismiss_boss_intro() -> void:
@@ -97,7 +101,7 @@ func _build_top_row() -> HBoxContainer:
 
 func _build_hero_status_panel() -> PanelContainer:
 	var hero_panel := PanelContainer.new()
-	hero_panel.custom_minimum_size = Vector2(486, 92)
+	hero_panel.custom_minimum_size = Vector2(510, 114)
 	hero_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	hero_panel.add_theme_stylebox_override("panel", UIHelper.make_box(Color(0.055, 0.07, 0.12, 0.78), UIPalette.PANEL_HUD_BORDER, 2, 10, 10, true))
 
@@ -150,6 +154,18 @@ func _build_hero_status_panel() -> PanelContainer:
 
 	_dash_status_label = UIWidgets.make_label("", 13, Color("#a8f0ff"))
 	dash_row.add_child(_dash_status_label)
+
+	# 裂隙大招能量条
+	var ult_row := HBoxContainer.new()
+	ult_row.add_theme_constant_override("separation", 8)
+	bars_v.add_child(ult_row)
+	ult_row.add_child(UIWidgets.make_label("大招 [E/右键]", 13, UIPalette.ACCENT_MYTHIC))
+	_ult_bar = UIWidgets.make_progress_bar(Vector2(174, 14), Color("#181024"), Color("#4b2868"), Color("#c77dff"), Color("#ffd166"), 4)
+	_ult_bar.max_value = GameState.ULTIMATE_MAX_ENERGY
+	_ult_bar.value = 0.0
+	ult_row.add_child(_ult_bar)
+	_ult_status_label = UIWidgets.make_label("0%", 13, Color("#e7b8ff"))
+	ult_row.add_child(_ult_status_label)
 	return hero_panel
 
 
@@ -238,6 +254,12 @@ func _build_bottom_row() -> HBoxContainer:
 	ctrl_h.add_theme_constant_override("separation", 8)
 	ctrl_panel.add_child(ctrl_h)
 
+	var pause_btn := Button.new()
+	pause_btn.text = "ESC 暂停"
+	pause_btn.custom_minimum_size = Vector2(96, 36)
+	pause_btn.pressed.connect(func(): pause_requested.emit())
+	ctrl_h.add_child(pause_btn)
+
 	_fs_btn = Button.new()
 	_fs_btn.text = "F11 全屏"
 	_fs_btn.custom_minimum_size = Vector2(96, 36)
@@ -300,6 +322,23 @@ func _on_wave_started(wave_num: int, wave_data: Dictionary) -> void:
 	var hero := DataDB.get_hero(GameState.hero_id)
 	_hero_avatar.texture = SpriteLoader.get_texture(str(hero.get("hex_portrait", hero.get("portrait", ""))))
 	_refresh_stats()
+	_on_ultimate_energy_changed(GameState.ultimate_energy, GameState.ULTIMATE_MAX_ENERGY)
+
+
+func _on_ultimate_energy_changed(energy: float, max_energy: float) -> void:
+	if _ult_bar == null:
+		return
+	_ult_bar.max_value = max_energy
+	_ult_bar.value = energy
+	if energy >= max_energy - 0.01:
+		var hero := DataDB.get_hero(GameState.hero_id)
+		_ult_status_label.text = "✦ %s 就绪!" % str(hero.get("ult_name", "大招"))
+		_ult_status_label.add_theme_color_override("font_color", UIPalette.ACCENT_GOLD)
+		_ult_bar.modulate = Color(1.3, 1.18, 0.95, 1.0)
+	else:
+		_ult_status_label.text = "%d%%" % int(floor((energy / maxf(1.0, max_energy)) * 100.0))
+		_ult_status_label.add_theme_color_override("font_color", Color("#e7b8ff"))
+		_ult_bar.modulate = Color.WHITE
 
 
 func _on_boss_spawned(_boss: Node, boss_data: Dictionary) -> void:

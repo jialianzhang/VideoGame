@@ -1,14 +1,21 @@
 {
   "id": "pfx_rune_abyssian",
   "source": "arcane/rune-circle",
-  "cell_w": 116,
+  "cell_w": 118,
   "cell_h": 88,
-  "cols": 10,
-  "rows": 4,
-  "count": 32,
-  "fps": 10,
+  "cols": 6,
+  "rows": 8,
+  "count": 48,
+  "fps": 14,
   "loop": true,
-  "additive": true,
+  "additive": false,
+  "has_light": true,
+  "mode": "ground",
+  "impact_time": 0,
+  "glow_boost": 1.95,
+  "scale_mult": 1.05,
   "offset_x": 0,
-  "offset_y": -24
+  "offset_y": -24,
+  "pivot_u": 0.5,
+  "pivot_v": 0.7727
 }

@@ -1,0 +1,21 @@
+{
+  "id": "pfx_status_cursed",
+  "source": "shadow/shadow-flames",
+  "cell_w": 82,
+  "cell_h": 99,
+  "cols": 7,
+  "rows": 5,
+  "count": 34,
+  "fps": 16,
+  "loop": true,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 1.9,
+  "scale_mult": 0.85,
+  "offset_x": 0,
+  "offset_y": -39.5,
+  "pivot_u": 0.5,
+  "pivot_v": 0.899
+}

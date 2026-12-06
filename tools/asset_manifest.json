@@ -22,7 +22,14 @@
     "f6_arcticrhyno",
     "f4_abomination",
     "boss_shinkagezendo",
-    "boss_borealjuggernaut"
+    "boss_borealjuggernaut",
+    "boss_solfist",
+    "boss_shadowlord",
+    "f4_crawler",
+    "f1_sunriser",
+    "f4_creepydemon",
+    "f4_engulfingshadow",
+    "f6_evilcrystalwisp"
   ],
   "props": [
     {"src_dir": "tiles", "id": "item_treasurechest"},
@@ -58,6 +65,10 @@
     "icon_f6_ambush",
     "icon_f6_aspectofthefox",
     "icon_f6_aspectofthebear",
+    "icon_f1_prismbarrier",
+    "icon_f2_ghost_lightning",
+    "icon_f4_daemoniclure",
+    "icon_f6_chromaticcold",
     "artifact_f1_arclyteregalia",
     "artifact_f1_shieldofphalanx",
     "artifact_f1_dawnseye",
@@ -85,7 +96,9 @@
     {"src": "generals/general_portrait_image_hex_f4@2x.png", "dst": "f4_hex.png"},
     {"src": "generals/general_portrait_image_hex_f6@2x.png", "dst": "f6_hex.png"},
     {"src": "boss_battles/boss_shinkage_zendo_versus_portrait@2x.png", "dst": "boss_shinkagezendo.png"},
-    {"src": "boss_battles/boss_boreal_juggernaut_versus_portrait@2x.png", "dst": "boss_borealjuggernaut.png"}
+    {"src": "boss_battles/boss_boreal_juggernaut_versus_portrait@2x.png", "dst": "boss_borealjuggernaut.png"},
+    {"src": "boss_battles/boss_solfist_portrait_hex@2x.png", "dst": "boss_solfist.png"},
+    {"src": "boss_battles/boss_shadow_lord_portrait_hex@2x.png", "dst": "boss_shadowlord.png"}
   ],
   "crests": [
     {"src": "crests/crest_f1@2x.png", "dst": "lyonar.png"},

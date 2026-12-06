@@ -3,7 +3,21 @@ extends Node
 ## 贴图、精灵表动画帧与特效材质缓存管理器
 
 const FX_ALIASES := {
+	"fx_f1_bbs_roar": "pfx_holy_slash",
+	"fx_f1_casterprojectile": "pfx_proj_holy",
+	"fx_f1_sunbloom": "pfx_holy_sunburst",
+	"fx_f1_aperionssurge": "pfx_holy_sunburst",
 	"fx_crossslash": "pfx_cross_slash",
+	"fx_f2_phoenixfire": "pfx_proj_fireball",
+	"fx_bladestorm": "pfx_blade_storm",
+	"fx_f2_bbs_blink": "pfx_blink_out",
+	"fx_chainlightning": "pfx_zap_hit",
+	"fx_shadowcreep": "pfx_creep_flames",
+	"fx_f4_shadownova": "pfx_shadow_nova",
+	"fx_f4_curseofagony": "pfx_proj_void_orb",
+	"f6_flashfreeze": "pfx_frost_nova",
+	"fx_f6_bbs_warbird": "pfx_proj_ice_lance",
+	"f6_fx_winterswake": "pfx_blizzard_vortex",
 }
 
 var _unit_cache: Dictionary = {}
@@ -193,14 +207,43 @@ func get_fx_pack(fx_id: String) -> Dictionary:
 	var cw := int(meta["cell_w"])
 	var ch := int(meta["cell_h"])
 	var cols := int(meta["cols"])
-	_append_atlas_frames(frames, "play", sheet, cw, ch, cols, 0, int(meta["count"]))
+	var rows := int(meta.get("rows", maxi(1, int(ceil(float(meta["count"]) / float(maxi(1, cols)))))))
+	var count := int(meta["count"])
+	var fps := float(meta.get("fps", 18.0))
+	_append_atlas_frames(frames, "play", sheet, cw, ch, cols, 0, count)
+
+	var has_light := bool(meta.get("has_light", false))
+	var light_sheet: Texture2D = null
+	if is_pixelfx and has_light:
+		var light_path := "res://assets/art/fx/pixelfx/%s_light.png" % resolved_id
+		light_sheet = get_texture(light_path)
+		if light_sheet == null:
+			has_light = false
+
+	var off_x := float(meta.get("offset_x", 0.0))
+	var off_y := float(meta.get("offset_y", 0.0))
+	var piv_u := float(meta.get("pivot_u", 0.5 - off_x / maxf(1.0, float(cw))))
+	var piv_v := float(meta.get("pivot_v", 0.5 - off_y / maxf(1.0, float(ch))))
 
 	var pack := {
+		"id": resolved_id,
 		"frames": frames,
-		"offset": Vector2(float(meta.get("offset_x", 0.0)), float(meta.get("offset_y", 0.0))),
+		"color_sheet": sheet,
+		"light_sheet": light_sheet,
+		"has_light": has_light,
+		"cols": cols,
+		"rows": rows,
+		"count": count,
+		"fps": fps,
+		"offset": Vector2(off_x, off_y),
+		"pivot_uv": Vector2(piv_u, piv_v),
 		"additive": bool(meta.get("additive", false)),
 		"loop": should_loop,
 		"is_pixelfx": is_pixelfx,
+		"mode": str(meta.get("mode", "billboard")),
+		"impact_time": float(meta.get("impact_time", 0.0)),
+		"glow_boost": float(meta.get("glow_boost", 1.95)),
+		"scale_mult": float(meta.get("scale_mult", 1.0)),
 		"cell_size": Vector2(cw, ch),
 	}
 	_fx_pack_cache[resolved_id] = pack

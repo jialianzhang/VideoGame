@@ -1,0 +1,21 @@
+{
+  "id": "pfx_proj_ice_lance",
+  "source": "ice/ice-lance",
+  "cell_w": 154,
+  "cell_h": 42,
+  "cols": 3,
+  "rows": 7,
+  "count": 19,
+  "fps": 26,
+  "loop": true,
+  "additive": false,
+  "has_light": true,
+  "mode": "directional",
+  "impact_time": 0,
+  "glow_boost": 2.05,
+  "scale_mult": 1.15,
+  "offset_x": -51,
+  "offset_y": 2,
+  "pivot_u": 0.8312,
+  "pivot_v": 0.4524
+}

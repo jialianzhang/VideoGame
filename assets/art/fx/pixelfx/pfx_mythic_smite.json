@@ -3,12 +3,19 @@
   "source": "holy/smite",
   "cell_w": 184,
   "cell_h": 176,
-  "cols": 10,
-  "rows": 3,
-  "count": 25,
+  "cols": 7,
+  "rows": 7,
+  "count": 47,
   "fps": 24,
   "loop": false,
   "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0.42,
+  "glow_boost": 2.25,
+  "scale_mult": 1.35,
   "offset_x": 0,
-  "offset_y": -60
+  "offset_y": -60,
+  "pivot_u": 0.5,
+  "pivot_v": 0.8409
 }

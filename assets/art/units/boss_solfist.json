@@ -1,0 +1,46 @@
+{
+  "id": "boss_solfist",
+  "cell_w": 100,
+  "cell_h": 100,
+  "cols": 16,
+  "rows": 7,
+  "foot_y": 84,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 12,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 12,
+      "count": 12,
+      "fps": 10.0,
+      "loop": true
+    },
+    "run": {
+      "start": 24,
+      "count": 8,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 32,
+      "count": 41,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 73,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 76,
+      "count": 25,
+      "fps": 12.0,
+      "loop": false
+    }
+  }
+}

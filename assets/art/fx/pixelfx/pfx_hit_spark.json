@@ -1,14 +1,21 @@
 {
   "id": "pfx_hit_spark",
   "source": "impacts/hit-spark",
-  "cell_w": 109,
+  "cell_w": 116,
   "cell_h": 71,
-  "cols": 9,
-  "rows": 1,
-  "count": 9,
-  "fps": 28,
+  "cols": 3,
+  "rows": 5,
+  "count": 13,
+  "fps": 30,
   "loop": false,
   "additive": false,
-  "offset_x": 25.5,
-  "offset_y": -1.5
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 2.15,
+  "scale_mult": 1,
+  "offset_x": 28,
+  "offset_y": -1.5,
+  "pivot_u": 0.2586,
+  "pivot_v": 0.5211
 }

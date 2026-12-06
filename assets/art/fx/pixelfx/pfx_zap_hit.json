@@ -1,0 +1,21 @@
+{
+  "id": "pfx_zap_hit",
+  "source": "lightning/zap-hit",
+  "cell_w": 124,
+  "cell_h": 96,
+  "cols": 5,
+  "rows": 5,
+  "count": 21,
+  "fps": 30,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 2.2,
+  "scale_mult": 1.15,
+  "offset_x": -14,
+  "offset_y": 0,
+  "pivot_u": 0.6129,
+  "pivot_v": 0.5
+}

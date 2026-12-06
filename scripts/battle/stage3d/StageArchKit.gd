@@ -1,26 +1,30 @@
 class_name StageArchKit
 extends RefCounted
 
-## HD-2D 像素贴图 3D 巨构通用建筑构件工厂（零闪烁精雕版）
+## HD-2D 像素 PBR 3D 巨构通用建筑构件工厂（v3.0：像素法线+粗糙度+倒角构件+Boss 二阶段剧变注册）
 ## 重点保障：
-## - 全部 3D 像素材质启用 TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC，保像素味且彻底根治移动摩尔纹
+## - 全部 3D 像素材质启用 TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC + Pixel Normal/Roughness PBR
 ## - 严控平台裙边/耳台/台阶/尖拱分段阶差，彻底杜绝共面 Z-fighting
-## - 所有风动战旗、雾带、像素树冠与 MultiMesh 均赋予宽裕 extra_cull_margin 与显式安全包围盒，根治边缘视锥剔除弹跳
+## - 统一提供 Boss 一阶段与二阶段动画注册表（phase2_rotators / phase2_risers / phase2_tremors / crystal_mats）
 
 const BANNER_SHADER_PATH := "res://assets/shaders/env_banner_wind.gdshader"
 const GOD_RAY_SHADER_PATH := "res://assets/shaders/env_god_ray.gdshader"
 const MIST_SHADER_PATH := "res://assets/shaders/env_mist_ribbon.gdshader"
 const BILLBOARD_SHADER_PATH := "res://assets/shaders/hd2d_billboard_sprite.gdshader"
+const CRYSTAL_SHADER_PATH := "res://assets/shaders/env_crystal_fresnel.gdshader"
 
 
-## 创建世界空间三平面投影像素材质（启用 GPU Mipmap 各向异性像素滤波，彻底消除斜角移动闪烁）
+## 创建世界空间三平面投影像素 PBR 材质（Albedo + Pixel Normal + Roughness Map）
 static func make_pixel_mat(
 	tex: Texture2D,
 	tint: Color = Color.WHITE,
 	rough: float = 0.84,
 	metal: float = 0.12,
 	emission: Color = Color.BLACK,
-	triplanar_scale: float = 0.25
+	triplanar_scale: float = 0.25,
+	normal_tex: Texture2D = null,
+	rough_tex: Texture2D = null,
+	normal_scale: float = 0.90
 ) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = tint
@@ -30,7 +34,15 @@ static func make_pixel_mat(
 		m.uv1_triplanar = true
 		m.uv1_world_triplanar = true
 		m.uv1_scale = Vector3(triplanar_scale, triplanar_scale, triplanar_scale)
-	m.roughness = rough
+	if normal_tex != null:
+		m.normal_enabled = true
+		m.normal_texture = normal_tex
+		m.normal_scale = normal_scale
+	if rough_tex != null:
+		m.roughness_texture = rough_tex
+		m.roughness = 1.0
+	else:
+		m.roughness = rough
 	m.metallic = metal
 	if emission.r > 0.005 or emission.g > 0.005 or emission.b > 0.005:
 		m.emission_enabled = true
@@ -38,20 +50,31 @@ static func make_pixel_mat(
 	return m
 
 
-## 创建普通 UV 映射像素屋瓦/曲面材质（用于飞檐屋顶与连绵山脊 ArrayMesh）
+## 创建普通 UV 映射像素 PBR 屋瓦/曲面材质
 static func make_uv_pixel_mat(
 	tex: Texture2D,
 	tint: Color = Color.WHITE,
 	rough: float = 0.84,
 	metal: float = 0.10,
-	emission: Color = Color.BLACK
+	emission: Color = Color.BLACK,
+	normal_tex: Texture2D = null,
+	rough_tex: Texture2D = null,
+	normal_scale: float = 0.95
 ) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = tint
 	if tex != null:
 		m.albedo_texture = tex
 		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC
-	m.roughness = rough
+	if normal_tex != null:
+		m.normal_enabled = true
+		m.normal_texture = normal_tex
+		m.normal_scale = normal_scale
+	if rough_tex != null:
+		m.roughness_texture = rough_tex
+		m.roughness = 1.0
+	else:
+		m.roughness = rough
 	m.metallic = metal
 	if emission.r > 0.005 or emission.g > 0.005 or emission.b > 0.005:
 		m.emission_enabled = true
@@ -59,7 +82,38 @@ static func make_uv_pixel_mat(
 	return m
 
 
-## 创建高对比自发光或半透明晶体/光核材质
+## 创建晶体/冰玉/紫晶/时空棱晶菲涅尔着色器材质（彻底取代单调纯色冰管，自动注册 Boss 1/2 阶段能量跃升）
+static func make_crystal_mat(
+	core_col: Color,
+	rim_col: Color,
+	vein_col: Color,
+	base_em: float = 0.45,
+	fresnel_pow: float = 2.25,
+	rim_str: float = 1.20,
+	ctx: Dictionary = {}
+) -> Material:
+	var sh := SpriteLoader.get_shader(CRYSTAL_SHADER_PATH)
+	if sh == null:
+		var fb := make_emissive_mat(core_col.lerp(rim_col, 0.45), rim_col * base_em, 0.16, 1.0, 0.25)
+		if not ctx.is_empty():
+			register_drama_mat(ctx, fb, base_em, base_em * 2.2)
+		return fb
+	var sm := ShaderMaterial.new()
+	sm.shader = sh
+	sm.set_shader_parameter("core_color", core_col)
+	sm.set_shader_parameter("rim_color", rim_col)
+	sm.set_shader_parameter("vein_color", vein_col)
+	sm.set_shader_parameter("fresnel_power", fresnel_pow)
+	sm.set_shader_parameter("rim_strength", rim_str)
+	sm.set_shader_parameter("base_emission", base_em)
+	sm.set_shader_parameter("boss_intensity", 0.0)
+	sm.set_shader_parameter("boss_phase2", 0.0)
+	if not ctx.is_empty() and ctx.has("crystal_mats"):
+		(ctx["crystal_mats"] as Array).append(sm)
+	return sm
+
+
+## 创建高对比自发光或半透明光核材质
 static func make_emissive_mat(
 	albedo: Color,
 	emission_hdr: Color,
@@ -78,7 +132,7 @@ static func make_emissive_mat(
 	return m
 
 
-## 创建贴图面板材质（彩绘玫瑰窗、和纸暖光窗、符文石碑等）
+## 创建贴图面板材质（彩绘玫瑰窗、和纸暖光窗、符文石碑、星穹眼等）
 static func make_panel_mat(
 	tex: Texture2D,
 	emission_mult: float = 0.85,
@@ -100,27 +154,38 @@ static func make_panel_mat(
 	return m
 
 
-## 注册受 Boss 剧变演出驱动的高光材质
-static func register_drama_mat(ctx: Dictionary, mat: StandardMaterial3D, base_energy: float, boss_energy: float) -> void:
+## 注册受 Boss 1/2 阶段剧变驱动的高光材质
+static func register_drama_mat(ctx: Dictionary, mat: StandardMaterial3D, base_energy: float, boss_energy: float, phase2_energy: float = -1.0) -> void:
 	if mat == null:
 		return
 	mat.emission_enabled = true
 	mat.emission_energy_multiplier = base_energy
+	var p2_e := phase2_energy if phase2_energy > 0.0 else boss_energy * 1.48
 	(ctx["drama_mats"] as Array).append({
 		"mat": mat,
 		"base": base_energy,
 		"boss": boss_energy,
+		"phase2": p2_e,
 	})
 
 
-## 注册受 Boss 剧变演出驱动的场景点光源
-static func register_drama_light(ctx: Dictionary, light: Light3D, base_energy: float, boss_energy: float) -> void:
+## 注册受 Boss 1/2 阶段驱动的场景点光源（支持二阶段色温异变）
+static func register_drama_light(
+	ctx: Dictionary,
+	light: Light3D,
+	base_energy: float,
+	boss_energy: float,
+	phase2_color: Color = Color(-1.0, -1.0, -1.0)
+) -> void:
 	if light == null:
 		return
 	(ctx["drama_lights"] as Array).append({
 		"light": light,
 		"base": base_energy,
 		"boss": boss_energy,
+		"phase2": boss_energy * 1.45,
+		"base_col": light.light_color,
+		"phase2_col": phase2_color if phase2_color.r >= 0.0 else light.light_color,
 	})
 
 
@@ -137,13 +202,34 @@ static func register_floater(ctx: Dictionary, node: Node3D, amp: float, speed: f
 	})
 
 
-## 注册缓慢绕 Y 轴自转的悬浮符文环等立体装饰
-static func register_spinner(ctx: Dictionary, node: Node3D, speed_rad: float) -> void:
+## 注册缓慢绕轴自转的立体景物（支持 Boss 二阶段倍速狂转）
+static func register_spinner(
+	ctx: Dictionary,
+	node: Node3D,
+	speed_rad: float,
+	axis: Vector3 = Vector3.UP,
+	phase2_mult: float = 3.0
+) -> void:
 	if node == null or not ctx.has("spinners"):
 		return
 	(ctx["spinners"] as Array).append({
 		"node": node,
 		"speed": speed_rad,
+		"axis": axis.normalized() if axis.length_squared() > 0.001 else Vector3.UP,
+		"p2_mult": phase2_mult,
+	})
+
+
+## 注册 Boss 二阶段专属升降位移部件（如巨碑拔起、圣剑光环降临、星核抬升）
+static func register_phase2_riser(ctx: Dictionary, node: Node3D, delta_pos: Vector3, tremor_amp: float = 0.0) -> void:
+	if node == null or not ctx.has("phase2_risers"):
+		return
+	(ctx["phase2_risers"] as Array).append({
+		"node": node,
+		"base_pos": node.position,
+		"delta_pos": delta_pos,
+		"tremor": tremor_amp,
+		"phase": randf() * TAU,
 	})
 
 
@@ -183,6 +269,34 @@ static func spawn_box(
 	return spawn_mesh(parent, bm, pos, mat, cast_sh, rot_deg, Vector3.ONE, 2.5)
 
 
+## 生成带顶底斜倒角线脚的精雕石块（替代裸 BoxMesh，显著提升 HD-2D 立体受光）
+static func spawn_bevel_box(
+	parent: Node3D,
+	sz: Vector3,
+	pos: Vector3,
+	mat: Material,
+	cast_sh: bool = true,
+	rot_deg: Vector3 = Vector3.ZERO,
+	bevel: float = 0.14
+) -> MeshInstance3D:
+	var mesh := StageMeshBuilder.build_beveled_block(sz, bevel)
+	return spawn_mesh(parent, mesh, pos, mat, cast_sh, rot_deg, Vector3.ONE, 3.0)
+
+
+## 生成带方础/凹槽柱身/柱头的神殿精雕柱（底部锚定 pos.y）
+static func spawn_fluted_column(
+	parent: Node3D,
+	radius: float,
+	height: float,
+	pos: Vector3,
+	mat: Material,
+	cast_sh: bool = true,
+	flutes: int = 10
+) -> MeshInstance3D:
+	var mesh := StageMeshBuilder.build_fluted_column(radius, height, flutes)
+	return spawn_mesh(parent, mesh, pos, mat, cast_sh, Vector3.ZERO, Vector3.ONE, 3.5)
+
+
 static func spawn_cylinder(
 	parent: Node3D,
 	r_top: float,
@@ -209,7 +323,8 @@ static func spawn_omni_light(
 	energy: float,
 	rng_range: float,
 	ctx: Dictionary = {},
-	boss_mult: float = 1.65
+	boss_mult: float = 1.65,
+	phase2_col: Color = Color(-1.0, -1.0, -1.0)
 ) -> OmniLight3D:
 	var lt := OmniLight3D.new()
 	lt.position = pos
@@ -220,11 +335,11 @@ static func spawn_omni_light(
 	lt.shadow_enabled = false
 	parent.add_child(lt)
 	if not ctx.is_empty():
-		register_drama_light(ctx, lt, energy, energy * boss_mult)
+		register_drama_light(ctx, lt, energy, energy * boss_mult, phase2_col)
 	return lt
 
 
-## 多层悬空神坛基座裙边（零共面阶差设计：主托盘 y_top=-0.04，耳台/南阶 y_top=-0.10 且水平外错绝不侵入主托盘！）
+## 多层悬空神坛基座裙边 + 58x36 精细台地沉降石坎边框（零共面阶差 + 零南侧遮挡）
 static func build_floating_platform_skirt(
 	parent: Node3D,
 	w: float,
@@ -237,45 +352,47 @@ static func build_floating_platform_skirt(
 	var cx := w * 0.5
 	var cz := d * 0.5
 	# 1. 上层主石台托盘 (x ∈ [-1.1, w+1.1], z ∈ [-1.1, d+1.1], y ∈ [-1.44, -0.04])
-	spawn_box(parent, Vector3(w + 2.2, 1.40, d + 2.2), Vector3(cx, -0.74, cz), wall_mat, false)
-	# 边缘温润饰带包框（四条独立外围边梁，不穿透托盘顶面）
-	spawn_box(parent, Vector3(w + 2.56, 0.24, 0.22), Vector3(cx, -0.18, -1.21), trim_mat, false)
-	spawn_box(parent, Vector3(w + 2.56, 0.24, 0.22), Vector3(cx, -0.18, d + 1.21), trim_mat, false)
-	spawn_box(parent, Vector3(0.22, 0.24, d + 2.20), Vector3(-1.21, -0.18, cz), trim_mat, false)
-	spawn_box(parent, Vector3(0.22, 0.24, d + 2.20), Vector3(w + 1.21, -0.18, cz), trim_mat, false)
+	spawn_bevel_box(parent, Vector3(w + 2.2, 1.40, d + 2.2), Vector3(cx, -0.74, cz), wall_mat, false, Vector3.ZERO, 0.16)
+	# 四向精致外围石坎护边（高度仅 y=0.14，赋予 58x36 边缘强立体台地层次且 100% 不遮挡走位）
+	spawn_bevel_box(parent, Vector3(w + 2.48, 0.24, 0.36), Vector3(cx, 0.02, -0.82), cap_mat, false, Vector3.ZERO, 0.05)
+	spawn_bevel_box(parent, Vector3(w + 2.48, 0.20, 0.34), Vector3(cx, 0.00, d + 0.82), cap_mat, false, Vector3.ZERO, 0.05)
+	spawn_bevel_box(parent, Vector3(0.36, 0.24, d + 1.80), Vector3(-0.82, 0.02, cz), cap_mat, false, Vector3.ZERO, 0.05)
+	spawn_bevel_box(parent, Vector3(0.36, 0.24, d + 1.80), Vector3(w + 0.82, 0.02, cz), cap_mat, false, Vector3.ZERO, 0.05)
+	# 边缘饰带包框
+	spawn_box(parent, Vector3(w + 2.58, 0.22, 0.20), Vector3(cx, -0.22, -1.21), trim_mat, false)
+	spawn_box(parent, Vector3(w + 2.58, 0.22, 0.20), Vector3(cx, -0.22, d + 1.21), trim_mat, false)
+	spawn_box(parent, Vector3(0.20, 0.22, d + 2.20), Vector3(-1.21, -0.22, cz), trim_mat, false)
+	spawn_box(parent, Vector3(0.20, 0.22, d + 2.20), Vector3(w + 1.21, -0.22, cz), trim_mat, false)
 
 	# 2. 二级与三级收窄悬崖岩基
-	spawn_box(parent, Vector3(w - 1.4, 3.8, d - 1.4), Vector3(cx, -3.34, cz), dark_mat, false)
-	spawn_box(parent, Vector3(w - 8.0, 6.4, d - 6.6), Vector3(cx, -8.44, cz), dark_mat, false)
+	spawn_bevel_box(parent, Vector3(w - 1.4, 3.8, d - 1.4), Vector3(cx, -3.34, cz), dark_mat, false, Vector3.ZERO, 0.35)
+	spawn_bevel_box(parent, Vector3(w - 8.0, 6.4, d - 6.6), Vector3(cx, -8.44, cz), dark_mat, false, Vector3.ZERO, 0.55)
 
 	# 3. 东西延伸礼仪露台（严格外错：起始于 x=-1.14 / w+1.14，顶面 y=-0.10，与主托盘零共面！）
 	for side_dir: float in [-1.0, 1.0]:
 		var deck_cx: float = (-3.64) if side_dir < 0.0 else (w + 3.64)
-		spawn_box(parent, Vector3(4.92, 1.25, 12.2), Vector3(deck_cx, -0.725, cz), cap_mat, false)
+		spawn_bevel_box(parent, Vector3(4.92, 1.25, 12.2), Vector3(deck_cx, -0.725, cz), cap_mat, false, Vector3.ZERO, 0.14)
 		spawn_box(parent, Vector3(5.05, 0.20, 12.45), Vector3(deck_cx + side_dir * 0.12, -0.24, cz), trim_mat, false)
-		spawn_box(parent, Vector3(3.4, 4.6, 8.8), Vector3(deck_cx + side_dir * 0.2, -3.65, cz), dark_mat, false)
-		# 露台底部雕花承重拱托
+		spawn_bevel_box(parent, Vector3(3.4, 4.6, 8.8), Vector3(deck_cx + side_dir * 0.2, -3.65, cz), dark_mat, false, Vector3.ZERO, 0.28)
 		for dz_b: float in [-4.0, 0.0, 4.0]:
-			spawn_box(parent, Vector3(2.8, 1.6, 1.1), Vector3(deck_cx - side_dir * 0.6, -2.15, cz + dz_b), wall_mat, false, Vector3(0.0, 0.0, side_dir * 24.0))
+			spawn_bevel_box(parent, Vector3(2.8, 1.6, 1.1), Vector3(deck_cx - side_dir * 0.6, -2.15, cz + dz_b), wall_mat, false, Vector3(0.0, 0.0, side_dir * 24.0), 0.12)
 
 	# 4. 南侧朝圣下沉石阶与精致低矮外沿（全部严格低于 y=0.28 或位于悬崖下方，100% 零遮挡南侧走位！）
 	for step_i in range(5):
 		var sw := 12.4 - float(step_i) * 1.15
 		var sy := -0.45 - float(step_i) * 0.56
 		var sz := d + 2.05 + float(step_i) * 1.72
-		spawn_box(parent, Vector3(sw, 0.68, 1.66), Vector3(cx, sy, sz), cap_mat, false)
-		# 阶梯两侧低矮石护墩（高度绝不超过 y = 0.28）
+		spawn_bevel_box(parent, Vector3(sw, 0.68, 1.66), Vector3(cx, sy, sz), cap_mat, false, Vector3.ZERO, 0.08)
 		if step_i < 4:
 			for sx_s: float in [-1.0, 1.0]:
-				spawn_box(parent, Vector3(0.75, 0.52, 1.50), Vector3(cx + sx_s * (sw * 0.5 + 0.42), sy + 0.36, sz), wall_mat, false)
-	# 南侧悬崖下沉式雕花承重桥墩 (y < -1.2)
+				spawn_bevel_box(parent, Vector3(0.75, 0.52, 1.50), Vector3(cx + sx_s * (sw * 0.5 + 0.42), sy + 0.36, sz), wall_mat, false, Vector3.ZERO, 0.08)
 	for sx_p: float in [-1.0, 1.0]:
 		for px_off: float in [6.8, 16.5, 25.0]:
-			spawn_box(parent, Vector3(1.8, 7.5, 1.8), Vector3(cx + sx_p * px_off, -4.9, d + 1.85), dark_mat, false)
-			spawn_box(parent, Vector3(2.05, 0.28, 2.05), Vector3(cx + sx_p * px_off, -1.05, d + 1.85), cap_mat, false)
+			spawn_bevel_box(parent, Vector3(1.8, 7.5, 1.8), Vector3(cx + sx_p * px_off, -4.9, d + 1.85), dark_mat, false, Vector3.ZERO, 0.18)
+			spawn_bevel_box(parent, Vector3(2.05, 0.28, 2.05), Vector3(cx + sx_p * px_off, -1.05, d + 1.85), cap_mat, false, Vector3.ZERO, 0.06)
 
 
-## 构造零 Z-fighting 多段哥特尖拱门（奇偶拱段施加深度阶差消除接缝共面闪烁）
+## 构造一体无缝精雕哥特尖拱门（单网格尖拱外框 + 倒角石柱帽与拱心石，彻底告别接缝）
 static func spawn_pointed_arch(
 	parent: Node3D,
 	span_w: float,
@@ -293,39 +410,63 @@ static func spawn_pointed_arch(
 	root.rotation_degrees = Vector3(0.0, yaw_deg, 0.0)
 	parent.add_child(root)
 
-	var half_w := span_w * 0.5
-	# 左右立柱 + 温润石帽（无斜纹杂色）
-	spawn_box(root, Vector3(thickness, leg_h, depth), Vector3(-half_w, leg_h * 0.5, 0.0), wall_mat, true)
-	spawn_box(root, Vector3(thickness, leg_h, depth), Vector3(half_w, leg_h * 0.5, 0.0), wall_mat, true)
-	spawn_box(root, Vector3(thickness * 1.24, 0.36, depth * 1.18), Vector3(-half_w, leg_h + 0.18, 0.0), cap_mat, false)
-	spawn_box(root, Vector3(thickness * 1.24, 0.36, depth * 1.18), Vector3(half_w, leg_h + 0.18, 0.0), cap_mat, false)
+	var arch_mesh := StageMeshBuilder.build_gothic_lancet_arch(span_w, leg_h, peak_extra_h, depth, thickness, 6)
+	spawn_mesh(root, arch_mesh, Vector3.ZERO, wall_mat, true, Vector3.ZERO, Vector3.ONE, 6.0)
 
-	var segs := 4
-	for side: float in [-1.0, 1.0]:
-		for i in range(segs):
-			var t0 := float(i) / float(segs)
-			var t1 := float(i + 1) / float(segs)
-			var p0 := Vector2(side * lerpf(half_w, 0.0, pow(t0, 1.15)), leg_h + peak_extra_h * sin(t0 * PI * 0.5))
-			var p1 := Vector2(side * lerpf(half_w, 0.0, pow(t1, 1.15)), leg_h + peak_extra_h * sin(t1 * PI * 0.5))
-			var mid := (p0 + p1) * 0.5
-			var seg_len := p0.distance_to(p1) + 0.18
-			var ang_z := atan2(p1.y - p0.y, p1.x - p0.x)
-			# 奇偶微阶差：彻底杜绝前后共面 Z-fighting
-			var seg_depth := depth * (0.94 if (i % 2 == 0) else 0.88)
-			spawn_box(
-				root,
-				Vector3(seg_len, thickness * 0.84, seg_depth),
-				Vector3(mid.x, mid.y, 0.0),
-				wall_mat,
-				false,
-				Vector3(0.0, 0.0, rad_to_deg(ang_z))
-			)
-	# 拱顶拱心石（独立最外层深度）
-	spawn_box(root, Vector3(thickness * 0.92, thickness * 1.22, depth * 1.14), Vector3(0.0, leg_h + peak_extra_h, 0.0), cap_mat, false)
+	var half_w := span_w * 0.5
+	# 左右柱础 + 柱头石帽 + 顶拱心石
+	for sx: float in [-1.0, 1.0]:
+		spawn_bevel_box(root, Vector3(thickness * 1.32, 0.48, depth * 1.24), Vector3(sx * half_w, 0.24, 0.0), cap_mat, false, Vector3.ZERO, 0.08)
+		spawn_bevel_box(root, Vector3(thickness * 1.28, 0.36, depth * 1.20), Vector3(sx * half_w, leg_h, 0.0), cap_mat, false, Vector3.ZERO, 0.07)
+	spawn_bevel_box(root, Vector3(thickness * 0.96, thickness * 1.28, depth * 1.18), Vector3(0.0, leg_h + peak_extra_h, 0.0), cap_mat, false, Vector3.ZERO, 0.09)
 	return root
 
 
-## 构造 HD-2D 精绘像素立牌雕塑（立体多层大理石基座 + 抗闪烁像素天使/守护像立牌）
+## 构造通用 HD-2D 精绘像素立牌景物（雕像 / 石灯笼 / 冻渊符碑 / 黑曜骨灯 / 星穹立柱）
+static func spawn_hd2d_prop(
+	parent: Node3D,
+	pos: Vector3,
+	height_m: float,
+	prop_tex: Texture2D,
+	wall_mat: Material,
+	cap_mat: Material,
+	glow_col: Color,
+	ctx: Dictionary = {},
+	base_em: float = 0.30,
+	with_pedestal: bool = true
+) -> Node3D:
+	var root := Node3D.new()
+	root.position = pos
+	parent.add_child(root)
+
+	var y_off := 0.0
+	if with_pedestal:
+		spawn_bevel_box(root, Vector3(2.2, 0.42, 2.2), Vector3(0.0, 0.21, 0.0), wall_mat, true, Vector3.ZERO, 0.08)
+		spawn_bevel_box(root, Vector3(1.68, 0.46, 1.68), Vector3(0.0, 0.65, 0.0), cap_mat, true, Vector3.ZERO, 0.07)
+		y_off = 0.86
+
+	if prop_tex != null:
+		var aspect := float(prop_tex.get_width()) / maxf(1.0, float(prop_tex.get_height()))
+		var qm := StageCoords.make_standing_quad(height_m * aspect, height_m)
+		var mat := StandardMaterial3D.new()
+		mat.albedo_texture = prop_tex
+		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		mat.alpha_scissor_threshold = 0.35
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.roughness = 0.62
+		mat.emission_enabled = true
+		mat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+		mat.emission_texture = prop_tex
+		mat.emission = glow_col.lerp(Color.WHITE, 0.52)
+		mat.emission_energy_multiplier = base_em
+		spawn_mesh(root, qm, Vector3(0.0, y_off, 0.0), mat, true, Vector3(rad_to_deg(StageCoords.BILLBOARD_TILT_RAD), 0.0, 0.0), Vector3.ONE, 6.0)
+		if not ctx.is_empty():
+			register_drama_mat(ctx, mat, base_em, base_em * 2.2, base_em * 3.2)
+	return root
+
+
+## 保留旧签名兼容调用
 static func spawn_hd2d_statue(
 	parent: Node3D,
 	pos: Vector3,
@@ -336,34 +477,7 @@ static func spawn_hd2d_statue(
 	glow_col: Color,
 	ctx: Dictionary = {}
 ) -> Node3D:
-	var root := Node3D.new()
-	root.position = pos
-	parent.add_child(root)
-
-	# 双阶石座
-	spawn_box(root, Vector3(2.4, 0.45, 2.4), Vector3(0.0, 0.225, 0.0), wall_mat, true)
-	spawn_box(root, Vector3(1.85, 0.52, 1.85), Vector3(0.0, 0.71, 0.0), cap_mat, true)
-
-	if statue_tex != null:
-		var aspect := float(statue_tex.get_width()) / maxf(1.0, float(statue_tex.get_height()))
-		var qm := StageCoords.make_standing_quad(height_m * aspect, height_m)
-		var mat := StandardMaterial3D.new()
-		mat.albedo_texture = statue_tex
-		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-		mat.alpha_scissor_threshold = 0.35
-		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		mat.roughness = 0.65
-		mat.emission_enabled = true
-		mat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
-		mat.emission_texture = statue_tex
-		mat.emission = glow_col.lerp(Color.WHITE, 0.55)
-		mat.emission_energy_multiplier = 0.28
-		var mi := spawn_mesh(root, qm, Vector3(0.0, 0.94, 0.0), mat, true, Vector3(rad_to_deg(StageCoords.BILLBOARD_TILT_RAD), 0.0, 0.0), Vector3.ONE, 6.0)
-		mi.name = "HD2DStatue"
-		if not ctx.is_empty():
-			register_drama_mat(ctx, mat, 0.28, 0.72)
-	return root
+	return spawn_hd2d_prop(parent, pos, height_m, statue_tex, wall_mat, cap_mat, glow_col, ctx, 0.28, true)
 
 
 ## 构造虬曲苍劲的悬崖绯红巨樱树（3D 弯曲暗木枝干 + 多层次风动 HD-2D 像素樱花冠）
@@ -385,7 +499,6 @@ static func spawn_gnarled_sakura_tree(
 	var yaw := atan2(ldir.x, ldir.y)
 	root.rotation.y = yaw
 
-	# 弯曲主干 + 两大探出枝杈
 	spawn_cylinder(root, 0.42, 0.68, 3.2, 6, Vector3(0.0, 1.4, 0.0), bark_mat, false, Vector3(14.0, 0.0, -8.0))
 	spawn_cylinder(root, 0.24, 0.40, 3.4, 6, Vector3(-0.35, 3.8, 0.95), bark_mat, false, Vector3(36.0, 0.0, 12.0))
 	spawn_cylinder(root, 0.18, 0.30, 2.8, 5, Vector3(0.85, 3.4, 0.65), bark_mat, false, Vector3(28.0, 0.0, -34.0))
@@ -394,10 +507,10 @@ static func spawn_gnarled_sakura_tree(
 	if foliage_tex != null:
 		var sh := SpriteLoader.get_shader(BANNER_SHADER_PATH)
 		var canopy_specs := [
-			{"pos": Vector3(-0.3, 5.8, 2.2), "w": 4.6, "h": 3.8, "rot": Vector3(-16.0, -yaw * 57.2958, 0.0)},
-			{"pos": Vector3(1.5, 4.9, 1.3), "w": 3.8, "h": 3.2, "rot": Vector3(-16.0, -yaw * 57.2958, 0.0)},
-			{"pos": Vector3(-1.8, 5.2, 2.5), "w": 3.6, "h": 3.0, "rot": Vector3(-16.0, -yaw * 57.2958, 0.0)},
-			{"pos": Vector3(0.2, 6.8, 1.4), "w": 3.5, "h": 2.9, "rot": Vector3(-16.0, -yaw * 57.2958, 0.0)},
+			{"pos": Vector3(-0.3, 5.8, 2.2), "w": 4.8, "h": 4.0, "rot": Vector3(-16.0, -yaw * 57.2958, 0.0)},
+			{"pos": Vector3(1.5, 4.9, 1.3), "w": 4.0, "h": 3.4, "rot": Vector3(-16.0, -yaw * 57.2958, 0.0)},
+			{"pos": Vector3(-1.8, 5.2, 2.5), "w": 3.8, "h": 3.2, "rot": Vector3(-16.0, -yaw * 57.2958, 0.0)},
+			{"pos": Vector3(0.2, 6.8, 1.4), "w": 3.6, "h": 3.0, "rot": Vector3(-16.0, -yaw * 57.2958, 0.0)},
 		]
 		for i in range(canopy_specs.size()):
 			var cs: Dictionary = canopy_specs[i]
@@ -415,7 +528,7 @@ static func spawn_gnarled_sakura_tree(
 				sm.set_shader_parameter("wind_strength", 0.14)
 				sm.set_shader_parameter("wind_speed", 1.8)
 				sm.set_shader_parameter("phase_offset", phase + float(i) * 1.1)
-				sm.set_shader_parameter("emissive_boost", 0.14)
+				sm.set_shader_parameter("emissive_boost", 0.16)
 				mat = sm
 			else:
 				mat = make_panel_mat(foliage_tex, 0.15)
@@ -423,7 +536,7 @@ static func spawn_gnarled_sakura_tree(
 	return root
 
 
-## 构造流动半透明立体云雾/寒雾/谷雾带（带超大防剔除安全余量）
+## 构造流动半透明立体云雾/寒雾/谷雾带（自动登记至 mist_nodes 供画质档位控制）
 static func spawn_mist_ribbon(
 	parent: Node3D,
 	width: float,
@@ -434,7 +547,8 @@ static func spawn_mist_ribbon(
 	mist_col: Color,
 	scroll_speed: float = 0.045,
 	density: float = 0.45,
-	uv_repeat_x: float = 3.0
+	uv_repeat_x: float = 3.0,
+	ctx: Dictionary = {}
 ) -> MeshInstance3D:
 	var sh := SpriteLoader.get_shader(MIST_SHADER_PATH)
 	if sh == null or mist_tex == null:
@@ -448,10 +562,13 @@ static func spawn_mist_ribbon(
 	mat.set_shader_parameter("scroll_speed", scroll_speed)
 	mat.set_shader_parameter("density", density)
 	mat.set_shader_parameter("uv_repeat_x", uv_repeat_x)
-	return spawn_mesh(parent, qm, pos, mat, false, rot_deg, Vector3.ONE, 14.0)
+	var mi := spawn_mesh(parent, qm, pos, mat, false, rot_deg, Vector3.ONE, 14.0)
+	if not ctx.is_empty() and ctx.has("mist_nodes"):
+		(ctx["mist_nodes"] as Array).append({"node": mi, "mat": mat, "base_density": density})
+	return mi
 
 
-## 构造悬浮旋转发光符文环（用于暗影深渊巨碑与神坛远景）
+## 构造悬浮旋转发光符文环 / 星盘光环
 static func spawn_hovering_rune_ring(
 	parent: Node3D,
 	diameter: float,
@@ -459,7 +576,8 @@ static func spawn_hovering_rune_ring(
 	ring_tex: Texture2D,
 	tint: Color,
 	spin_speed: float,
-	ctx: Dictionary = {}
+	ctx: Dictionary = {},
+	rot_deg: Vector3 = Vector3.ZERO
 ) -> MeshInstance3D:
 	if ring_tex == null:
 		return null
@@ -472,13 +590,13 @@ static func spawn_hovering_rune_ring(
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.albedo_color = tint
-	var mi := spawn_mesh(parent, pm, pos, mat, false, Vector3.ZERO, Vector3.ONE, 8.0)
+	var mi := spawn_mesh(parent, pm, pos, mat, false, rot_deg, Vector3.ONE, 8.0)
 	if not ctx.is_empty():
-		register_spinner(ctx, mi, spin_speed)
+		register_spinner(ctx, mi, spin_speed, Vector3.UP, 3.2)
 	return mi
 
 
-## 构造带风动着色器的像素巨幅战旗（已加宽安全包围盒，彻底杜绝边缘剔除闪现）
+## 构造带风动着色器的像素巨幅战旗
 static func spawn_wind_banner(
 	parent: Node3D,
 	width: float,
@@ -495,7 +613,7 @@ static func spawn_wind_banner(
 	holder.rotation_degrees = Vector3(0.0, yaw_deg, 0.0)
 	parent.add_child(holder)
 
-	spawn_box(holder, Vector3(width * 1.16, 0.16, 0.16), Vector3(0.0, 0.0, 0.0), cap_mat, false)
+	spawn_bevel_box(holder, Vector3(width * 1.18, 0.18, 0.18), Vector3(0.0, 0.0, 0.0), cap_mat, false, Vector3.ZERO, 0.04)
 
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(width, height)
@@ -512,14 +630,14 @@ static func spawn_wind_banner(
 		sm.set_shader_parameter("wind_strength", wind_strength)
 		sm.set_shader_parameter("wind_speed", 2.3)
 		sm.set_shader_parameter("phase_offset", phase)
-		sm.set_shader_parameter("emissive_boost", 0.18)
+		sm.set_shader_parameter("emissive_boost", 0.20)
 		mat = sm
 	var mi := spawn_mesh(holder, pm, Vector3(0.0, -height * 0.5, 0.06), mat, false, Vector3.ZERO, Vector3.ONE, 8.0)
 	mi.custom_aabb = AABB(Vector3(-width, -height * 0.7, -2.5), Vector3(width * 2.0, height * 1.4, 5.0))
 	return holder
 
 
-## 构造斜射体积光柱（交叉双片 + 大安全包围盒）
+## 构造斜射体积光柱（交叉双片 + 支持 Boss 二阶段增幅与色温异变）
 static func spawn_god_ray(
 	parent: Node3D,
 	width: float,
@@ -528,7 +646,8 @@ static func spawn_god_ray(
 	rot_deg: Vector3,
 	ray_col: Color,
 	base_intensity: float,
-	ctx: Dictionary = {}
+	ctx: Dictionary = {},
+	phase2_col: Color = Color(-1.0, -1.0, -1.0)
 ) -> Node3D:
 	var holder := Node3D.new()
 	holder.position = pos
@@ -554,7 +673,10 @@ static func spawn_god_ray(
 		(ctx["drama_rays"] as Array).append({
 			"mat": mat,
 			"base": base_intensity,
-			"boss": base_intensity * 1.9,
+			"boss": base_intensity * 1.75,
+			"phase2": base_intensity * 2.65,
+			"base_col": ray_col,
+			"phase2_col": phase2_col if phase2_col.r >= 0.0 else ray_col,
 		})
 	return holder
 

@@ -41,6 +41,8 @@ var _vfx_top_layer: Node2D
 var _text_layer: Node2D
 
 var wave_active: bool = false
+var _wave_ending: bool = false
+var _wave_end_timer: float = 0.0
 var current_biome: String = GameConstants.DEFAULT_BIOME_ID
 var current_biome_name: String = "暗影深渊"
 
@@ -81,6 +83,7 @@ func _ready() -> void:
 	add_child(spell_runner)
 
 	synergy_engine = SynergyArtifactEngine.new()
+	synergy_engine.arena = self
 	add_child(synergy_engine)
 
 	biome_builder.attach_layers(_void_layer, _tile_floor_layer, _tile_wall_layer, _floor_decal_layer, _pillar_layer)
@@ -159,6 +162,12 @@ func _connect_bus() -> void:
 	EventBus.request_hit_stop.connect(camera_rig.trigger_hit_stop)
 	EventBus.request_spawn_sparks.connect(_on_spawn_sparks)
 	EventBus.request_floating_text.connect(_on_floating_text)
+	EventBus.request_spawn_minion.connect(_on_spawn_minion)
+	EventBus.request_spawn_beam_fx.connect(_on_spawn_beam_fx)
+	EventBus.request_spawn_orbit_blades.connect(_on_spawn_orbit_blades)
+	EventBus.request_shield_allies.connect(_on_shield_allies)
+	EventBus.request_delayed_impact.connect(_on_delayed_impact)
+	EventBus.request_mythic_beat.connect(_on_mythic_beat)
 	EventBus.spell_cast.connect(_on_spell_cast_vfx)
 	EventBus.boss_spawned.connect(_on_boss_spawned)
 	EventBus.enemy_killed.connect(_on_enemy_killed)
@@ -175,8 +184,10 @@ func start_wave(wave_num: int) -> void:
 
 	var wave_cfg := DataDB.get_wave(wave_num)
 	wave_active = true
+	_wave_ending = false
+	_wave_end_timer = 0.0
 	if stage_3d != null:
-		stage_3d.set_stage_active(true)
+		stage_3d.set_stage_mode(ArenaStage3D.MODE_GAMEPLAY, biome_id, false)
 
 	player = PlayerActor.new()
 	_entity_layer.add_child(player)
@@ -198,6 +209,8 @@ func start_wave(wave_num: int) -> void:
 
 func clear_arena() -> void:
 	wave_active = false
+	_wave_ending = false
+	_wave_end_timer = 0.0
 	wave_director.clear()
 	combat_resolver.clear()
 	orb_system.clear()
@@ -219,21 +232,35 @@ func _is_wave_running() -> bool:
 
 
 func _physics_process(delta: float) -> void:
-	biome_builder.tick_environment(delta)
+	if _sim_root != null and _sim_root.visible:
+		biome_builder.tick_environment(delta)
+		vfx_manager.tick(delta)
 	orb_system.tick_visuals(delta)
 
 	if camera_rig.tick_and_check_hit_stop(delta):
 		return
 
-	vfx_manager.tick(delta)
+	if _wave_ending:
+		_tick_wave_ending(delta)
+		return
+
 	if not _is_wave_running():
 		return
 
+	GameState.run_battle_seconds += delta
 	camera_rig.follow(player.position)
 	wave_director.prune_invalid()
 	combat_resolver.prune_invalid()
 
 	combat_resolver.update_black_holes(delta, enemies, destructibles, player, _is_wave_running)
+	if not _is_wave_running():
+		return
+
+	combat_resolver.update_pending_impacts(delta, enemies, destructibles, player, _is_wave_running)
+	if not _is_wave_running():
+		return
+
+	combat_resolver.update_orbit_blades(delta, player, enemies, _is_wave_running)
 	if not _is_wave_running():
 		return
 
@@ -266,6 +293,9 @@ func _physics_process(delta: float) -> void:
 	orb_system.tick_pickup(delta, player)
 
 	if stage_3d != null and stage_3d.visible:
+		var is_boss_w := not active_bosses.is_empty()
+		var wt := 0.0 if is_boss_w else clampf((10.0 - wave_time_left) / 10.0, 0.0, 1.0)
+		stage_3d.set_wave_tension(wt)
 		stage_3d.tick_stage(
 			delta,
 			player,
@@ -276,11 +306,18 @@ func _physics_process(delta: float) -> void:
 			combat_resolver.black_holes,
 			interactables,
 			destructibles,
-			orb_system.orbs
+			orb_system.orbs,
+			wave_director._spawn_portals,
+			combat_resolver.orbit_rings
 		)
 
 
 # ================= 公开调试与自动化布景接口 =================
+
+func set_backdrop_mode(mode: int, biome_id: String, with_crossfade: bool = true) -> void:
+	if stage_3d != null:
+		stage_3d.set_stage_mode(mode, biome_id, with_crossfade)
+
 
 func debug_spawn_enemy(eid: String, pos: Vector2, hp_scale: float = 1.6, is_elite: bool = false) -> EnemyActor:
 	if player == null:
@@ -334,6 +371,38 @@ func _on_floating_text(pos: Vector2, text: String, color: Color, scale_val: floa
 		stage_3d.spawn_floating_text(pos, text, color, scale_val)
 
 
+func _on_spawn_minion(eid: String, pos: Vector2, hp_scale: float) -> void:
+	if wave_active and is_instance_valid(player) and enemies.size() < 96:
+		var rect := GameConstants.ARENA_RECT
+		var clamped := pos.clamp(rect.position + Vector2(60, 60), rect.end - Vector2(60, 60))
+		wave_director.spawn_enemy_direct(eid, clamped, hp_scale, player, false)
+
+
+func _on_spawn_beam_fx(from_pos: Vector2, to_pos: Vector2, width_px: float, color: Color, dur: float) -> void:
+	if stage_3d != null and stage_3d.visible:
+		stage_3d.vfx_3d.spawn_beam_3d(from_pos, to_pos, width_px, color, dur)
+
+
+func _on_spawn_orbit_blades(cfg: Dictionary) -> void:
+	if wave_active:
+		combat_resolver.spawn_orbit_blades(cfg)
+
+
+func _on_shield_allies(pos: Vector2, rad: float, amount: float) -> void:
+	if wave_active:
+		combat_resolver.shield_nearby_allies(pos, rad, amount, enemies)
+
+
+func _on_delayed_impact(cfg: Dictionary) -> void:
+	if wave_active:
+		combat_resolver.schedule_delayed_impact(cfg)
+
+
+func _on_mythic_beat(pos: Vector2, faction: String, with_impact_frame: bool) -> void:
+	if stage_3d != null and stage_3d.visible:
+		stage_3d.vfx_3d.trigger_mythic_beat(pos, faction, with_impact_frame)
+
+
 func _on_spell_cast_vfx(spell: Dictionary, tier: Dictionary, origin: Vector2, target_pos: Vector2) -> void:
 	if stage_3d != null and stage_3d.visible:
 		stage_3d.vfx_3d.on_spell_cast(spell, tier, origin, target_pos)
@@ -376,7 +445,52 @@ func _on_player_died() -> void:
 
 
 func _finish_wave() -> void:
+	if _wave_ending:
+		return
 	wave_active = false
+	_wave_ending = true
+	_wave_end_timer = 0.48
+	orb_system.magnetize_all()
+	# 清空尚未刷出的传送门，冻结敌方威胁，让满地灵珠爽快飞向主将
+	wave_director._spawn_portals.clear()
+	for e_raw in enemies:
+		if is_instance_valid(e_raw) and not e_raw.is_dead:
+			e_raw.queue_free()
+	enemies.clear()
+	for p_raw in combat_resolver.projectiles:
+		if is_instance_valid(p_raw):
+			p_raw.queue_free()
+	combat_resolver.projectiles.clear()
+	AudioMgr.play_sfx("gold", -2.0)
+
+
+func _tick_wave_ending(delta: float) -> void:
+	if is_instance_valid(player):
+		orb_system.tick_pickup(delta, player)
+	if stage_3d != null and stage_3d.visible:
+		var is_boss_w := not active_bosses.is_empty()
+		var wt := 0.0 if is_boss_w else clampf((10.0 - wave_time_left) / 10.0, 0.0, 1.0)
+		stage_3d.set_wave_tension(wt)
+		stage_3d.tick_stage(
+			delta,
+			player,
+			Vector2.ZERO,
+			[],
+			[],
+			combat_resolver.ground_fields,
+			[],
+			interactables,
+			destructibles,
+			orb_system.orbs,
+			[]
+		)
+	_wave_end_timer -= delta
+	if _wave_end_timer <= 0.0 or orb_system.orbs.is_empty():
+		_finalize_wave_transition()
+
+
+func _finalize_wave_transition() -> void:
+	_wave_ending = false
 	var total_bonus := orb_system.vacuum_remaining_gold() + (10 + GameState.wave * 3)
 	GameState.gold += total_bonus
 	wave_director.clear()

@@ -1,0 +1,21 @@
+{
+  "id": "pfx_proj_fireball",
+  "source": "fire/fireball",
+  "cell_w": 119,
+  "cell_h": 54,
+  "cols": 4,
+  "rows": 8,
+  "count": 29,
+  "fps": 26,
+  "loop": true,
+  "additive": false,
+  "has_light": true,
+  "mode": "directional",
+  "impact_time": 0,
+  "glow_boost": 2.1,
+  "scale_mult": 1.15,
+  "offset_x": -24.5,
+  "offset_y": 0,
+  "pivot_u": 0.7059,
+  "pivot_v": 0.5
+}

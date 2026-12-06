@@ -62,6 +62,8 @@ func follow(target_pos: Vector2) -> void:
 
 
 func trigger_shake(strength: float, duration: float) -> void:
+	if not GameState.settings.screen_shake_enabled:
+		return
 	_shake_strength = maxf(_shake_strength, strength)
 	_shake_timer = maxf(_shake_timer, duration)
 

@@ -1,0 +1,21 @@
+{
+  "id": "pfx_shadow_curse",
+  "source": "shadow/curse",
+  "cell_w": 102,
+  "cell_h": 122,
+  "cols": 7,
+  "rows": 6,
+  "count": 40,
+  "fps": 24,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 2.05,
+  "scale_mult": 1.15,
+  "offset_x": 0,
+  "offset_y": -11,
+  "pivot_u": 0.5,
+  "pivot_v": 0.5902
+}

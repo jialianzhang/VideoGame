@@ -1,0 +1,21 @@
+{
+  "id": "pfx_kill_burn",
+  "source": "explosions/small-explosion",
+  "cell_w": 214,
+  "cell_h": 199,
+  "cols": 6,
+  "rows": 6,
+  "count": 35,
+  "fps": 26,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 2.1,
+  "scale_mult": 0.95,
+  "offset_x": 3,
+  "offset_y": -55.5,
+  "pivot_u": 0.486,
+  "pivot_v": 0.7789
+}

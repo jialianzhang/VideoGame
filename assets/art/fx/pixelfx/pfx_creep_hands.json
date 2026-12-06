@@ -1,0 +1,21 @@
+{
+  "id": "pfx_creep_hands",
+  "source": "shadow/grasping-hands",
+  "cell_w": 126,
+  "cell_h": 90,
+  "cols": 6,
+  "rows": 8,
+  "count": 47,
+  "fps": 22,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 1.9,
+  "scale_mult": 1.15,
+  "offset_x": 0,
+  "offset_y": -29,
+  "pivot_u": 0.5,
+  "pivot_v": 0.8222
+}

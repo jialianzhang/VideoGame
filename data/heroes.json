@@ -15,7 +15,9 @@
     "crit_chance": 0.08,
     "start_shield": 20,
     "start_spell": "holy_slash",
-    "passive_desc": "开局自带 20 点圣盾与更高生命，稳健容错型。"
+    "ult_name": "圣裁壁垒",
+    "ult_desc": "补满 50% 圣盾、震退周身敌群，并持续 4 秒降下天罚圣剑雨轰炸。",
+    "passive_desc": "开局自带 20 点圣盾与更高生命，原生 +1 圣光羁绊，稳健容错型。"
   },
   {
     "id": "songhai_general",
@@ -33,7 +35,9 @@
     "crit_chance": 0.16,
     "start_shield": 0,
     "start_spell": "cross_slash",
-    "passive_desc": "高移速、更快冲刺充能与天生 +8% 暴击率，爆发走位型。"
+    "ult_name": "血月影舞",
+    "ult_desc": "3.5 秒影刃狂舞：冲刺无消耗且大幅提速，每次冲刺留双段必暴影分身斩。",
+    "passive_desc": "高移速、更快冲刺充能与天生 +8% 暴击，原生 +1 忍术羁绊，爆发走位型。"
   },
   {
     "id": "abyssian_general",
@@ -53,7 +57,9 @@
     "bonus_orb_chance": 0.3,
     "creep_radius_mult": 1.2,
     "start_spell": "shadow_creep",
-    "passive_desc": "击杀 30% 概率额外爆灵珠，暗影地砖覆盖范围 +20%。"
+    "ult_name": "深渊奇点",
+    "ult_desc": "在敌群核心撕开巨型吞噬黑洞并铺 6 块高伤暗影地砖，引爆连锁尸爆。",
+    "passive_desc": "击杀 30% 概率额外爆出等值灵珠，暗影地砖范围 +20%，原生 +1 暗影羁绊。"
   },
   {
     "id": "vanar_general",
@@ -73,6 +79,8 @@
     "freeze_bonus_duration": 0.5,
     "chilled_dmg_mult": 0.15,
     "start_spell": "flash_freeze",
-    "passive_desc": "冻结时间 +0.5 秒，对减速/冻结目标伤害 +15%。"
+    "ult_name": "绝对零度",
+    "ult_desc": "全屏极寒冲击冻结全体普通敌群并重创 Boss，4 秒内碎冰威力与弹片翻倍。",
+    "passive_desc": "冻结时间 +0.5 秒，对减速/冻结目标伤害 +15%，原生 +1 冰霜羁绊。"
   }
 ]

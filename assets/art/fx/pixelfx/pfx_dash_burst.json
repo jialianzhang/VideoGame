@@ -1,14 +1,21 @@
 {
   "id": "pfx_dash_burst",
   "source": "impacts/heavy-landing",
-  "cell_w": 140,
+  "cell_w": 144,
   "cell_h": 46,
-  "cols": 10,
-  "rows": 2,
-  "count": 15,
+  "cols": 3,
+  "rows": 8,
+  "count": 22,
   "fps": 26,
   "loop": false,
   "additive": false,
+  "has_light": true,
+  "mode": "ground",
+  "impact_time": 0,
+  "glow_boost": 1.65,
+  "scale_mult": 1.15,
   "offset_x": -5,
-  "offset_y": -3
+  "offset_y": -7,
+  "pivot_u": 0.5347,
+  "pivot_v": 0.6522
 }

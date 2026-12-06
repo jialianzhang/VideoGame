@@ -1,0 +1,21 @@
+{
+  "id": "pfx_holy_slash",
+  "source": "melee/sword-slash",
+  "cell_w": 118,
+  "cell_h": 102,
+  "cols": 4,
+  "rows": 5,
+  "count": 18,
+  "fps": 28,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "directional",
+  "impact_time": 0,
+  "glow_boost": 1.85,
+  "scale_mult": 1.15,
+  "offset_x": -9,
+  "offset_y": -19,
+  "pivot_u": 0.5763,
+  "pivot_v": 0.6863
+}

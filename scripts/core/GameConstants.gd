@@ -18,9 +18,11 @@ const SHIELD_CAP_RATIO := 1.25
 const SELL_REFUND_RATIO := 0.60
 const SELL_MIN_REFUND := 8
 
-# 升星充能需求（3★→4★ 需 4 点，4★→5★ 需 6 点）
+# 升星充能需求（2★→3★ 需 2 点，3★→4★ 需 4 点，4★→5★ 需 6 点）
+const ASCEND_XP_T2 := 2
 const ASCEND_XP_T3 := 4
 const ASCEND_XP_T4 := 6
+const START_BANISHES := 2
 
 # ================= 商店与刷新参数 =================
 const SHOP_OFFER_COUNT := 4

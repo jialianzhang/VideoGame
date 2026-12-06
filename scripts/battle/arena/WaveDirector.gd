@@ -158,6 +158,7 @@ func spawn_wave_bosses(player: PlayerActor) -> void:
 
 		var boss := spawn_enemy_direct(bid, spawn_pos, b_scale, player, false)
 		active_bosses.append(boss)
+		GameState.save_store.mark_boss_seen(bid)
 		if first_boss == null:
 			first_boss = boss
 		EventBus.request_spawn_fx.emit("pfx_boss_spawn", spawn_pos, 1.85, 0.0, Color(1.35, 1.15, 1.25))
@@ -168,7 +169,9 @@ func spawn_wave_bosses(player: PlayerActor) -> void:
 	if first_boss != null:
 		var info := DataDB.get_enemy(str(boss_list[0])).duplicate(true)
 		if boss_list.size() > 1:
-			info["name"] = "裂隙双霸主 · 影刃 & 冰原巨像"
+			var n0 := str(DataDB.get_enemy(str(boss_list[0])).get("name", "霸主")).split("·")[0].strip_edges()
+			var n1 := str(DataDB.get_enemy(str(boss_list[1])).get("name", "霸主")).split("·")[0].strip_edges()
+			info["name"] = "裂隙双霸主 · %s & %s" % [n0, n1]
 		EventBus.boss_spawned.emit(first_boss, info)
 
 
@@ -181,7 +184,10 @@ func spawn_enemy_direct(
 ) -> EnemyActor:
 	var enemy := EnemyActor.new()
 	_entity_layer.add_child(enemy)
-	enemy.setup(eid, pos, hp_scale, player, GameConstants.ARENA_RECT, make_elite)
+	var dmg_sc := float(wave_data.get("damage_scale", 1.0))
+	var spd_sc := float(wave_data.get("speed_scale", 1.0))
+	var proj_sc := float(wave_data.get("proj_speed_scale", 1.0))
+	enemy.setup(eid, pos, hp_scale, player, GameConstants.ARENA_RECT, make_elite, dmg_sc, spd_sc, proj_sc)
 	enemies.append(enemy)
 	return enemy
 
@@ -293,17 +299,18 @@ func _queue_wave_batch(player: PlayerActor) -> void:
 		var eid := _pick_weighted(pool)
 		var pos := _tactical_spawn_pos(player)
 		var make_elite := elite_chance > 0.0 and randf() < elite_chance
-		var pspr := SpriteLoader.make_fx_sprite(
-			_biome_def.portal_fx,
-			1.38 if make_elite else 1.15,
-			Color(1.45, 0.9, 1.6, 0.98) if make_elite else Color(1.15, 1.15, 1.15, 0.96),
-			false
-		)
-		if pspr:
-			pspr.position = pos
-			_portal_layer.add_child(pspr)
-			pspr.play("play")
-			pspr.animation_finished.connect(pspr.queue_free)
+		if _portal_layer != null and _portal_layer.is_visible_in_tree():
+			var pspr := SpriteLoader.make_fx_sprite(
+				_biome_def.portal_fx,
+				1.38 if make_elite else 1.15,
+				Color(1.45, 0.9, 1.6, 0.98) if make_elite else Color(1.15, 1.15, 1.15, 0.96),
+				false
+			)
+			if pspr:
+				pspr.position = pos
+				_portal_layer.add_child(pspr)
+				pspr.play("play")
+				pspr.animation_finished.connect(pspr.queue_free)
 		_spawn_portals.append({
 			"pos": pos,
 			"eid": eid,

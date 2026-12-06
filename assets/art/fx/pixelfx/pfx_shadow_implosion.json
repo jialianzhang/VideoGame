@@ -1,0 +1,21 @@
+{
+  "id": "pfx_shadow_implosion",
+  "source": "explosions/implosion",
+  "cell_w": 172,
+  "cell_h": 171,
+  "cols": 7,
+  "rows": 6,
+  "count": 38,
+  "fps": 26,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0.48,
+  "glow_boost": 2.15,
+  "scale_mult": 1.25,
+  "offset_x": 1,
+  "offset_y": -0.5,
+  "pivot_u": 0.4942,
+  "pivot_v": 0.5029
+}

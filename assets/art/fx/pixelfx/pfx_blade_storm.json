@@ -1,0 +1,21 @@
+{
+  "id": "pfx_blade_storm",
+  "source": "melee/spin-slash",
+  "cell_w": 182,
+  "cell_h": 99,
+  "cols": 4,
+  "rows": 6,
+  "count": 22,
+  "fps": 30,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "ground",
+  "impact_time": 0,
+  "glow_boost": 2.05,
+  "scale_mult": 1.25,
+  "offset_x": 13,
+  "offset_y": -13.5,
+  "pivot_u": 0.4286,
+  "pivot_v": 0.6364
+}

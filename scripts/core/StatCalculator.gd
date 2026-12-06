@@ -65,16 +65,21 @@ func get_wave_start_shield(hero_id: String, artifacts: Array[String], lyonar_tie
 	return round(base)
 
 
-func get_damage_mult(artifacts: Array[String], active_creep_count: int) -> float:
+func get_damage_mult(artifacts: Array[String], active_creep_count: int, high_tier_count: int = 0) -> float:
 	var mult := 1.0 + _stat_sum(artifacts, "damage_mult")
 	var stacks := count_rule(artifacts, "creep_scales_damage")
 	if stacks > 0:
 		mult += minf(0.80, float(active_creep_count) * 0.05 * float(stacks))
+	if has_rule(artifacts, "star_crown_scale") and high_tier_count > 0:
+		mult += float(high_tier_count) * 0.10
 	return maxf(0.4, mult)
 
 
-func get_haste(artifacts: Array[String]) -> float:
-	return maxf(0.5, 1.0 + _stat_sum(artifacts, "haste"))
+func get_haste(artifacts: Array[String], high_tier_count: int = 0) -> float:
+	var h := 1.0 + _stat_sum(artifacts, "haste")
+	if has_rule(artifacts, "star_crown_scale") and high_tier_count > 0:
+		h += float(high_tier_count) * 0.05
+	return clampf(h, 0.5, 1.65)
 
 
 func get_crit_chance(hero_id: String, artifacts: Array[String], songhai_tier: int, buffs: TempBuffState) -> float:
@@ -84,6 +89,8 @@ func get_crit_chance(hero_id: String, artifacts: Array[String], songhai_tier: in
 		c += 0.15
 	if buffs.is_active(TempBuffState.SHADOW_BLADE):
 		c += 0.25
+	if buffs.is_active(TempBuffState.ASTRAL_RESONANCE):
+		c += 0.15
 	return clampf(c, 0.0, 0.95)
 
 
@@ -107,6 +114,8 @@ func get_move_speed(
 		spd *= 1.15
 	if buffs.is_active(TempBuffState.SWIFTNESS):
 		spd *= 1.18
+	if buffs.is_active(TempBuffState.ASTRAL_RESONANCE):
+		spd *= 1.15
 	return clampf(spd, 160.0, 620.0)
 
 
@@ -132,9 +141,10 @@ func get_creep_duration_bonus(artifacts: Array[String]) -> float:
 	return _stat_sum(artifacts, "creep_duration_bonus")
 
 
-func get_freeze_duration(hero_id: String) -> float:
+func get_freeze_duration(hero_id: String, vanar_tier: int = 2) -> float:
 	var hero := DataDB.get_hero(hero_id)
-	return 1.8 + float(hero.get("freeze_bonus_duration", 0.0))
+	var base := 1.8 if vanar_tier >= 2 else 1.25
+	return base + float(hero.get("freeze_bonus_duration", 0.0))
 
 
 func get_chilled_bonus_mult(hero_id: String) -> float:

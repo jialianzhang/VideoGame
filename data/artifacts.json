@@ -6,6 +6,7 @@
     "cost": 38,
     "icon": "res://assets/art/icons/artifact_f4_darkstonering.png",
     "desc": "每次冲刺沿途生成 3 块暗影地砖（忍术 × 暗影联动）。",
+    "unique": true,
     "rule_flag": "dash_spawns_creep"
   },
   {
@@ -15,6 +16,7 @@
     "cost": 42,
     "icon": "res://assets/art/icons/artifact_f6_iceshatter.png",
     "desc": "冻结状态的敌人死亡时，必定同时触发暗影尸爆（冰霜 × 暗影联动）。",
+    "unique": true,
     "rule_flag": "frozen_kill_corpse_explode"
   },
   {
@@ -24,6 +26,7 @@
     "cost": 40,
     "icon": "res://assets/art/icons/artifact_f2_bloodleechmask.png",
     "desc": "暗影地砖的持续伤害可以触发暴击，且联动忍术减 CD（暗影 × 忍术联动）。",
+    "unique": true,
     "rule_flag": "creep_can_crit"
   },
   {
@@ -33,6 +36,7 @@
     "cost": 34,
     "icon": "res://assets/art/icons/artifact_f6_frostplate.png",
     "desc": "拥有圣盾期间，每秒向近身敌人散发寒气叠加霜寒（圣光 × 冰霜联动）。",
+    "unique": true,
     "rule_flag": "shield_frost_aura"
   },
   {
@@ -42,6 +46,7 @@
     "cost": 34,
     "icon": "res://assets/art/icons/artifact_f1_dawnseye.png",
     "desc": "任意法术触发暴击时，立刻回复 2 点圣盾值（忍术 × 圣光联动）。",
+    "unique": true,
     "rule_flag": "crit_grants_shield"
   },
   {
@@ -51,6 +56,7 @@
     "cost": 36,
     "icon": "res://assets/art/icons/artifact_f6_frostbiter.png",
     "desc": "释放任意冰霜法术时，额外向最近目标射出 2 枚炽焰飞镖（冰霜 × 忍术联动）。",
+    "unique": true,
     "rule_flag": "frost_cast_fires_darts"
   },
   {
@@ -60,6 +66,7 @@
     "cost": 35,
     "icon": "res://assets/art/icons/artifact_f4_soulgrimwar.png",
     "desc": "场上每存在 1 块暗影地砖，全法术伤害 +5%（上限 +80%）。",
+    "unique": true,
     "rule_flag": "creep_scales_damage"
   },
   {
@@ -160,5 +167,49 @@
     "icon": "res://assets/art/icons/icon_f2_deathstrikeseal.png",
     "desc": "冲刺冷却 -25%，法术冷却速度 +12%。",
     "stats": {"dash_cdr": 0.25, "haste": 0.12}
+  },
+  {
+    "id": "dodge_mirror",
+    "name": "镜影残羽",
+    "rarity": "epic",
+    "cost": 40,
+    "unique": true,
+    "unlock_achievement": "perfect_dodger",
+    "icon": "res://assets/art/icons/icon_f2_ghost_lightning.png",
+    "desc": "精准闪避冷却 -0.35 秒，触发精准闪避时额外向周围爆发 4 道必暴影刃（成就解锁）。",
+    "rule_flag": "dodge_mirror_burst"
+  },
+  {
+    "id": "rift_catalyst",
+    "name": "裂隙催化剂",
+    "rarity": "epic",
+    "cost": 42,
+    "unique": true,
+    "unlock_achievement": "ult_master",
+    "icon": "res://assets/art/icons/icon_f4_daemoniclure.png",
+    "desc": "裂隙大招充能速度 +35%，释放裂隙大招时立刻削减全部法术 50% 剩余冷却（成就解锁）。",
+    "rule_flag": "ult_catalyst"
+  },
+  {
+    "id": "star_crown",
+    "name": "星冕冠环",
+    "rarity": "epic",
+    "cost": 44,
+    "unique": true,
+    "unlock_achievement": "mythic_forger",
+    "icon": "res://assets/art/icons/icon_f1_prismbarrier.png",
+    "desc": "每装备 1 个 4★/5★ 法术，全法术伤害 +10%、施法急速 +5%（成就解锁）。",
+    "rule_flag": "star_crown_scale"
+  },
+  {
+    "id": "apex_emblem",
+    "name": "霸主征印",
+    "rarity": "epic",
+    "cost": 42,
+    "unique": true,
+    "unlock_achievement": "first_clear",
+    "icon": "res://assets/art/icons/icon_f6_chromaticcold.png",
+    "desc": "对精英与 Boss 造成伤害 +28%，击杀精英怪 100% 必掉 1 枚升星残页（成就解锁）。",
+    "rule_flag": "apex_slayer"
   }
 ]

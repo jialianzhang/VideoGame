@@ -1,0 +1,21 @@
+{
+  "id": "pfx_chain_lightning",
+  "source": "lightning/chain-lightning",
+  "cell_w": 221,
+  "cell_h": 94,
+  "cols": 4,
+  "rows": 7,
+  "count": 28,
+  "fps": 28,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "directional",
+  "impact_time": 0,
+  "glow_boost": 2.25,
+  "scale_mult": 1.1,
+  "offset_x": 89.5,
+  "offset_y": -3,
+  "pivot_u": 0.095,
+  "pivot_v": 0.5319
+}

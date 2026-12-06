@@ -14,6 +14,14 @@ var frost_stacks: int = 0
 var radius: float = 16.0
 var lifetime: float = 2.4
 var color: Color = Color.WHITE
+var homing: bool = false
+var explode_radius: float = 0.0
+var spawns_creep: bool = false
+var mythic_singularity: bool = false
+var move_speed: float = 600.0
+var fx_id: String = ""
+var fx_scale: float = 1.0
+var burst_id: int = 0
 
 var _hit_ids: Dictionary = {}
 var _sprite: AnimatedSprite2D
@@ -33,15 +41,21 @@ func setup(spec: ProjectileSpec) -> void:
 	radius = spec.radius if spec.radius > 0.0 else (11.0 if is_enemy else 18.0)
 	lifetime = spec.lifetime
 	color = spec.color
+	homing = spec.homing
+	explode_radius = spec.explode_radius
+	spawns_creep = spec.spawns_creep
+	mythic_singularity = spec.mythic_singularity
+	move_speed = spec.speed
+	burst_id = spec.burst_id
 
-	var fx_id := spec.fx_id
+	fx_id = spec.fx_id
 	if is_enemy and fx_id.is_empty():
 		fx_id = _resolve_enemy_fx_id(color)
+	fx_scale = spec.scale if spec.scale > 0.0 else (1.25 if is_enemy else 0.95)
 
 	if not fx_id.is_empty():
-		var sc := spec.scale if spec.scale > 0.0 else (1.25 if is_enemy else 0.85)
 		var tint := Color(1.25, 1.25, 1.25, 1.0) if is_enemy else color
-		_sprite = SpriteLoader.make_fx_sprite(fx_id, sc, tint, true)
+		_sprite = SpriteLoader.make_fx_sprite(fx_id, fx_scale, tint, true)
 		if _sprite != null:
 			_sprite.rotation = dir.angle()
 			_sprite.play("play")
@@ -62,7 +76,8 @@ func _physics_process(delta: float) -> void:
 	if lifetime <= 0.0:
 		queue_free()
 		return
-	queue_redraw()
+	if is_visible_in_tree():
+		queue_redraw()
 
 
 func has_hit(node_id: int) -> bool:

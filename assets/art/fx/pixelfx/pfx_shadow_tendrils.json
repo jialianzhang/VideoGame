@@ -1,0 +1,21 @@
+{
+  "id": "pfx_shadow_tendrils",
+  "source": "shadow/shadow-tendrils",
+  "cell_w": 129,
+  "cell_h": 100,
+  "cols": 7,
+  "rows": 7,
+  "count": 48,
+  "fps": 22,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 1.95,
+  "scale_mult": 1.25,
+  "offset_x": 0.5,
+  "offset_y": -26,
+  "pivot_u": 0.4961,
+  "pivot_v": 0.76
+}

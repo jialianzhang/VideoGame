@@ -1,0 +1,21 @@
+{
+  "id": "pfx_mythic_meteor",
+  "source": "fire/meteor",
+  "cell_w": 238,
+  "cell_h": 221,
+  "cols": 7,
+  "rows": 8,
+  "count": 52,
+  "fps": 24,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0.48,
+  "glow_boost": 2.3,
+  "scale_mult": 1.45,
+  "offset_x": -7,
+  "offset_y": -86.5,
+  "pivot_u": 0.5294,
+  "pivot_v": 0.8914
+}

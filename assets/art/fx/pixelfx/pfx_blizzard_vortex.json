@@ -1,0 +1,21 @@
+{
+  "id": "pfx_blizzard_vortex",
+  "source": "ice/blizzard-vortex",
+  "cell_w": 99,
+  "cell_h": 113,
+  "cols": 6,
+  "rows": 5,
+  "count": 30,
+  "fps": 22,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 1.95,
+  "scale_mult": 1.25,
+  "offset_x": -2.5,
+  "offset_y": -43.5,
+  "pivot_u": 0.5253,
+  "pivot_v": 0.885
+}

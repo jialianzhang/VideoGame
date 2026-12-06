@@ -7,6 +7,7 @@ signal next_wave_requested()
 
 var _header_label: Label
 var _gold_label: Label
+var _stats_bar_label: Label
 var _reroll_btn: Button
 var _next_btn: Button
 var _status_label: Label
@@ -21,12 +22,12 @@ func _ready() -> void:
 
 
 func _build_ui() -> void:
-	UIWidgets.add_dimmed_backdrop(
-		self,
-		"res://assets/art/backgrounds/title_bg.png",
-		Color(0.24, 0.26, 0.38, 1.0),
-		Color(0.045, 0.055, 0.095, 0.78)
-	)
+	# 轻柔半透明暗幕：透出后台实景 3D 下一波生态舞台与柔和微景深，保持卡面阅读锐利
+	var scrim := ColorRect.new()
+	scrim.color = Color(0.025, 0.035, 0.068, 0.44)
+	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIHelper.fill_parent(scrim)
+	add_child(scrim)
 
 	var margin := UIWidgets.make_margin_container(42, 42, 28, 28)
 	add_child(margin)
@@ -36,12 +37,13 @@ func _build_ui() -> void:
 	margin.add_child(root_v)
 
 	root_v.add_child(_build_header_bar())
+	root_v.add_child(_build_stats_strip())
 
-	_status_label = UIWidgets.make_label("", 17, UIPalette.ACCENT_CYAN, HORIZONTAL_ALIGNMENT_CENTER)
+	_status_label = UIWidgets.make_label("", 16, UIPalette.ACCENT_CYAN, HORIZONTAL_ALIGNMENT_CENTER)
 	root_v.add_child(_status_label)
 
 	_offers_box = HBoxContainer.new()
-	_offers_box.custom_minimum_size = Vector2(0, 410)
+	_offers_box.custom_minimum_size = Vector2(0, 388)
 	_offers_box.add_theme_constant_override("separation", 18)
 	root_v.add_child(_offers_box)
 
@@ -53,6 +55,7 @@ func _build_ui() -> void:
 	var left_p := PanelContainer.new()
 	left_p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left_p.size_flags_stretch_ratio = 1.32
+	left_p.add_theme_stylebox_override("panel", UIHelper.make_box(Color(0.06, 0.08, 0.14, 0.84), Color("#304369"), 1, 12, 12))
 	_loadout_bar = ShopLoadoutBar.new()
 	_loadout_bar.shard_use_requested.connect(_on_use_shard_on_slot)
 	_loadout_bar.sell_requested.connect(_on_sell_slot)
@@ -62,12 +65,13 @@ func _build_ui() -> void:
 	var right_p := PanelContainer.new()
 	right_p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right_p.size_flags_stretch_ratio = 1.0
+	right_p.add_theme_stylebox_override("panel", UIHelper.make_box(Color(0.06, 0.08, 0.14, 0.84), Color("#304369"), 1, 12, 12))
 	bot_h.add_child(right_p)
 
 	var right_v := VBoxContainer.new()
 	right_v.add_theme_constant_override("separation", 8)
 	right_p.add_child(right_v)
-	right_v.add_child(UIWidgets.make_label("阵营羁绊总览（2 / 4 / 6 阶质变）", 17, UIPalette.ACCENT_GOLD))
+	right_v.add_child(UIWidgets.make_label("阵营羁绊总览（英雄+1 · 4★+1 · 5★+2）", 16, UIPalette.ACCENT_GOLD))
 
 	_synergy_sidebar = ShopSynergySidebar.new()
 	right_v.add_child(_synergy_sidebar)
@@ -75,38 +79,63 @@ func _build_ui() -> void:
 
 func _build_header_bar() -> PanelContainer:
 	var hdr := PanelContainer.new()
-	hdr.add_theme_stylebox_override("panel", UIHelper.make_box(Color(0.08, 0.10, 0.16, 0.95), Color("#3f507a"), 2, 10, 14, true))
+	hdr.add_theme_stylebox_override("panel", UIHelper.make_box(Color(0.065, 0.085, 0.145, 0.86), Color("#445785"), 2, 10, 14, true))
 
 	var hdr_h := HBoxContainer.new()
 	hdr_h.add_theme_constant_override("separation", 20)
 	hdr.add_child(hdr_h)
 
-	_header_label = UIWidgets.make_label("", 28)
+	_header_label = UIWidgets.make_label("", 22)
+	_header_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_header_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_header_label.clip_text = true
 	hdr_h.add_child(_header_label)
 
-	var sp := Control.new()
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hdr_h.add_child(sp)
-
-	_gold_label = UIWidgets.make_label("", 26, UIPalette.ACCENT_GOLD)
+	_gold_label = UIWidgets.make_label("", 22, UIPalette.ACCENT_GOLD)
 	hdr_h.add_child(_gold_label)
 
 	_reroll_btn = Button.new()
-	_reroll_btn.custom_minimum_size = Vector2(205, 50)
+	_reroll_btn.custom_minimum_size = Vector2(188, 48)
 	_reroll_btn.pressed.connect(_on_reroll_pressed)
 	hdr_h.add_child(_reroll_btn)
 
 	_next_btn = Button.new()
-	_next_btn.custom_minimum_size = Vector2(240, 50)
+	_next_btn.custom_minimum_size = Vector2(210, 48)
 	UIWidgets.style_accent_button(_next_btn, Color("#1f5e3b"), Color("#48c774"), Color("#28784b"), Color("#7bf2a2"))
 	_next_btn.pressed.connect(_on_next_wave_pressed)
 	hdr_h.add_child(_next_btn)
 	return hdr
 
 
+func _build_stats_strip() -> PanelContainer:
+	var bar := PanelContainer.new()
+	bar.add_theme_stylebox_override("panel", UIHelper.make_box(Color(0.06, 0.08, 0.13, 0.90), Color("#2d3c5e"), 1, 8, 8))
+	_stats_bar_label = UIWidgets.make_label("", 14, Color("#dce6ff"), HORIZONTAL_ALIGNMENT_CENTER)
+	bar.add_child(_stats_bar_label)
+	return bar
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible or get_tree().paused:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_1, KEY_2, KEY_3, KEY_4:
+				var idx := int(event.keycode - KEY_1)
+				if idx < GameState.shop.offers.size() and not GameState.shop.offers[idx].sold:
+					_on_buy_offer(idx)
+					get_viewport().set_input_as_handled()
+			KEY_R:
+				_on_reroll_pressed()
+				get_viewport().set_input_as_handled()
+			KEY_SPACE, KEY_ENTER:
+				_on_next_wave_pressed()
+				get_viewport().set_input_as_handled()
+
+
 func open_shop() -> void:
 	GameState.prepare_shop()
-	_status_label.text = "提示：1★→2★→3★ 同阶二合一；3★→4★(4充能) 与 4★→5★神话(6充能) 满6槽也可直接买同名卡或用「升星残页」充能突破！"
+	_status_label.text = "快捷键：[1-4] 购卡 · [R] 刷新 · [Space] 出征  |  同名法术专槽升星，4★/5★额外提供羁绊点数！"
 	AudioMgr.play_music("shop")
 	refresh_all()
 
@@ -120,9 +149,23 @@ func apply_custom_offers(custom_offers: Array[ShopOffer]) -> void:
 func refresh_all() -> void:
 	var next_w := GameState.wave + 1
 	var boss_tag := GameState.shop.get_next_wave_boss_tag(next_w)
-	var prefix := "无尽第 %d 波休整商店" % GameState.wave if GameState.wave > GameState.MAX_WAVES else "第 %d 波休整商店" % GameState.wave
-	_header_label.text = "%s  ·  准备迎战第 %d 波%s" % [prefix, next_w, boss_tag]
-	_gold_label.text = "灵珠: %d  ·  升星残页: %d" % [GameState.gold, GameState.ascension_shards]
+	var next_biome_def := DataDB.get_biome(DataDB.pick_biome_for_wave(next_w, GameState.hero_id))
+	var prefix := "无尽第 %d 波休整" % GameState.wave if GameState.wave > GameState.MAX_WAVES else "第 %d 波休整" % GameState.wave
+	_header_label.text = "%s · 下波 %s (第%d波%s)" % [prefix, next_biome_def.display_name, next_w, boss_tag]
+	_gold_label.text = "灵珠: %d  ·  残页: %d  ·  禁用: %d" % [GameState.gold, GameState.ascension_shards, GameState.banishes_left]
+	if _stats_bar_label != null:
+		_stats_bar_label.text = "当前面板：生命 %d/%d  |  波初圣盾 %d  |  伤害 ×%.2f  |  急速 ×%.2f  |  暴击 %d%% (×%.2f)  |  范围 ×%.2f  |  移速 %d  |  护甲 %d" % [
+			int(ceil(GameState.hp)),
+			int(GameState.max_hp),
+			int(GameState.get_wave_start_shield()),
+			GameState.get_damage_mult(),
+			GameState.get_haste(),
+			int(round(GameState.get_crit_chance() * 100.0)),
+			GameState.get_crit_dmg(),
+			GameState.get_area_mult(),
+			int(round(GameState.get_move_speed(false))),
+			int(round(GameState.get_armor())),
+		]
 
 	var total_free := GameState.get_total_free_rerolls()
 	if total_free > 0:
@@ -147,6 +190,7 @@ func _rebuild_offer_cards() -> void:
 		card.setup(GameState.shop.offers[i], i)
 		card.buy_requested.connect(_on_buy_offer)
 		card.lock_toggled.connect(_on_toggle_lock)
+		card.banish_requested.connect(_on_banish_offer)
 		_offers_box.add_child(card)
 
 
@@ -198,6 +242,13 @@ func _on_toggle_lock(idx: int) -> void:
 	GameState.shop.toggle_lock(idx)
 	AudioMgr.play_sfx("ui_select", -4.0)
 	refresh_all()
+
+
+func _on_banish_offer(idx: int) -> void:
+	if GameState.banish_shop_offer(idx):
+		AudioMgr.play_sfx("shadow", -3.0)
+		_status_label.text = "已永久禁用该条目（本局不再出现），并立刻补刷了新商品！"
+		refresh_all()
 
 
 func _on_sell_slot(slot_idx: int) -> void:

@@ -122,5 +122,36 @@
       "break_fx": "pfx_ice_shatter",
       "break_scale": 0.95
     }
+  },
+  "rift_core": {
+    "name": "裂隙穹核",
+    "tileset": "res://assets/art/arena/tileset_rift_core.png",
+    "sigil": "res://assets/art/arena/sigil_rift_core.png",
+    "crest": "res://assets/art/crests/abyssian.png",
+    "pillar_unit": "boss_crystal",
+    "brazier_fx": "pfx_brazier_lyonar",
+    "portal_fx": "pfx_portal_abyssian",
+    "void_bg": "#05040e",
+    "trim": [0.85, 1.35, 1.68, 0.92],
+    "light": "#8fe8ff",
+    "mote": [0.95, 1.28, 1.75, 0.58],
+    "mote_kind": "astral",
+    "portal": [1.15, 0.78, 1.85, 1.0],
+    "rune": {
+      "title": "星穹共鸣",
+      "color": "#7ef2ff",
+      "rune_fx": "pfx_rune_vanar",
+      "trigger_fx": "pfx_mythic_starfall",
+      "sfx": "holy"
+    },
+    "destructible": {
+      "name": "时空棱晶",
+      "tex": "res://assets/art/arena/destructible_rift_core.png",
+      "color": "#7ef2ff",
+      "fx_tint": [0.95, 1.38, 1.88, 1.0],
+      "sfx": "gold",
+      "break_fx": "pfx_destruct_break",
+      "break_scale": 1.32
+    }
   }
 }

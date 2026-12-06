@@ -30,8 +30,13 @@ func tick_visuals(delta: float) -> void:
 	_env_time += delta
 	if _orb_collect_fx_cd > 0.0:
 		_orb_collect_fx_cd = maxf(0.0, _orb_collect_fx_cd - delta)
-	if _orb_layer:
+	if _orb_layer and _orb_layer.is_visible_in_tree():
 		_orb_layer.queue_redraw()
+
+
+func magnetize_all() -> void:
+	for o in orbs:
+		o["magnet"] = true
 
 
 func spawn_orb_burst(pos: Vector2, orb_count: int, total_value: int, speed_min: float = 75.0, speed_max: float = 175.0) -> void:
@@ -51,12 +56,15 @@ func on_enemy_killed(pos: Vector2, ctx: KillContext) -> void:
 	if GameState.buffs.is_active(TempBuffState.SOUL_SIPHON):
 		GameState.heal_player(3.0)
 
-	var orb_count := 6 if ctx.is_boss else (3 if ctx.is_elite else 1)
+	var base_orb_count := 6 if ctx.is_boss else (3 if ctx.is_elite else 1)
+	spawn_orb_burst(pos, base_orb_count, ctx.orb_value, 75.0, 175.0)
 	if not ctx.is_boss and randf() < GameState.get_bonus_orb_chance():
-		orb_count += 1
-	spawn_orb_burst(pos, orb_count, ctx.orb_value, 75.0, 175.0)
+		var bonus_val := maxi(2, ctx.orb_value)
+		spawn_orb_burst(pos, 1, bonus_val, 115.0, 215.0)
+		EventBus.request_spawn_micro_fx.emit("pfx_collect_burst", pos, 0.85, 0.0, Color(1.45, 0.72, 1.95, 0.9))
 
-	if ctx.is_elite and randf() < 0.65:
+	var elite_shard_chance := 1.0 if GameState.has_rule("apex_slayer") else 0.65
+	if ctx.is_elite and randf() < elite_shard_chance:
 		GameState.ascension_shards += 1
 		EventBus.request_spawn_fx.emit("pfx_collect_burst", pos + Vector2(0, -18), 1.45, 0.0, Color(1.6, 0.85, 1.85))
 		EventBus.request_floating_text.emit(pos + Vector2(0, -68), "★ 精英掉落 升星残页 +1！", Color("#ff7bff"), 1.28)
@@ -91,9 +99,9 @@ func tick_pickup(delta: float, player: PlayerActor) -> void:
 			var val := maxi(1, int(round(float(o["value"]) * gold_mult)))
 			GameState.gold += val
 			AudioMgr.play_sfx("orb", -8.0, 0.16)
-			if _orb_collect_fx_cd <= 0.0 and _vfx != null:
+			if _orb_collect_fx_cd <= 0.0:
 				_orb_collect_fx_cd = 0.09
-				_vfx.spawn_micro_fx("pfx_collect_burst", p_pos + Vector2(0, -20), 0.72, 0.0, Color(1.3, 1.2, 0.7, 0.85))
+				EventBus.request_spawn_micro_fx.emit("pfx_collect_burst", p_pos, 0.72, 0.0, Color(1.3, 1.2, 0.7, 0.85))
 			EventBus.orb_collected.emit(val)
 			EventBus.stats_changed.emit()
 			orbs.remove_at(i)

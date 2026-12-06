@@ -1,0 +1,21 @@
+{
+  "id": "pfx_mythic_lightning_holy",
+  "source": "lightning/lightning-strike",
+  "cell_w": 230,
+  "cell_h": 264,
+  "cols": 7,
+  "rows": 6,
+  "count": 41,
+  "fps": 24,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0.46,
+  "glow_boost": 2.35,
+  "scale_mult": 1.35,
+  "offset_x": -2,
+  "offset_y": -96,
+  "pivot_u": 0.5087,
+  "pivot_v": 0.8636
+}

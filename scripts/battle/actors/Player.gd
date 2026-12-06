@@ -38,6 +38,8 @@ var dash_dir: Vector2 = Vector2.RIGHT
 var dash_start_pos: Vector2 = Vector2.ZERO
 
 var invuln_timer: float = 0.0
+var dash_iframe_timer: float = 0.0
+var _perfect_dodge_cd: float = 0.0
 var hit_flash_timer: float = 0.0
 var is_dead: bool = false
 var standing_on_creep: bool = false
@@ -65,6 +67,8 @@ func setup(hero_id: String, bounds: Rect2) -> void:
 	position = arena_rect.get_center()
 	is_dead = false
 	invuln_timer = 0.65
+	dash_iframe_timer = 0.0
+	_perfect_dodge_cd = 0.0
 	max_dash_charges = MAX_DASH_CHARGES
 	dash_charges = max_dash_charges
 	dash_recharge_timer = 0.0
@@ -221,6 +225,10 @@ func _physics_process(delta: float) -> void:
 		dash_buffer_timer = maxf(0.0, dash_buffer_timer - delta)
 	if invuln_timer > 0.0:
 		invuln_timer = maxf(0.0, invuln_timer - delta)
+	if dash_iframe_timer > 0.0:
+		dash_iframe_timer = maxf(0.0, dash_iframe_timer - delta)
+	if _perfect_dodge_cd > 0.0:
+		_perfect_dodge_cd = maxf(0.0, _perfect_dodge_cd - delta)
 	if hit_flash_timer > 0.0:
 		hit_flash_timer = maxf(0.0, hit_flash_timer - delta)
 
@@ -228,7 +236,8 @@ func _physics_process(delta: float) -> void:
 	_tick_360_facing(delta)
 	_update_orbit_positions()
 	_update_visuals(is_frenzy)
-	queue_redraw()
+	if is_visible_in_tree():
+		queue_redraw()
 
 
 func _tick_dash_recharge(delta: float) -> void:
@@ -254,19 +263,24 @@ func _tick_movement_and_dash(delta: float, is_frenzy: bool) -> void:
 	if input_vec.length_squared() > 1.0:
 		input_vec = input_vec.normalized()
 
+	if Input.is_action_just_pressed("ultimate") and GameState.can_cast_ultimate():
+		trigger_ultimate()
+
 	if Input.is_action_just_pressed("dash"):
 		dash_buffer_timer = DASH_BUFFER_WINDOW
 
-	if dash_buffer_timer > 0.0 and dash_charges > 0 and not is_dashing:
+	var free_dash := GameState.buffs.is_active(TempBuffState.ULT_SHADOW_DANCE)
+	if dash_buffer_timer > 0.0 and (dash_charges > 0 or free_dash) and not is_dashing:
 		dash_buffer_timer = 0.0
-		_start_dash(input_vec)
+		_start_dash(input_vec, free_dash)
 
-	var speed := GameState.get_move_speed(standing_on_creep) * (1.18 if is_frenzy else 1.0)
+	var speed := GameState.get_move_speed(standing_on_creep) * (1.18 if is_frenzy else 1.0) * (1.22 if free_dash else 1.0)
 	if is_dashing:
 		dash_timer -= delta
 		position += dash_dir * speed * 3.2 * delta
 		if dash_timer <= 0.0:
 			is_dashing = false
+			EventBus.request_spawn_micro_fx.emit("pfx_dash_burst", global_position, 0.95, 0.0, Color(1.05, 1.22, 1.38, 0.90))
 			EventBus.player_dashed.emit(dash_start_pos, global_position)
 	else:
 		_move_vec = input_vec
@@ -291,11 +305,13 @@ func _update_orbit_positions() -> void:
 		s.z_index = 2 if sin(ang) > 0.0 else -2
 
 
-func _start_dash(input_vec: Vector2) -> void:
-	dash_charges -= 1
+func _start_dash(input_vec: Vector2, free_dash: bool = false) -> void:
+	if not free_dash:
+		dash_charges = maxi(0, dash_charges - 1)
 	is_dashing = true
-	dash_timer = 0.165
+	dash_timer = 0.13 if free_dash else 0.165
 	invuln_timer = maxf(invuln_timer, 0.25)
+	dash_iframe_timer = 0.25
 	dash_start_pos = global_position
 	if input_vec.length_squared() > 0.01:
 		dash_dir = input_vec.normalized()
@@ -307,7 +323,71 @@ func _start_dash(input_vec: Vector2) -> void:
 		facing_left = dash_dir.x < 0.0
 	facing_dir_2d = dash_dir
 	visual_yaw = StageCoords.dir_to_yaw(dash_dir)
+	EventBus.request_spawn_fx.emit("pfx_dash_burst", dash_start_pos, 1.12, 0.0, Color(1.05, 1.25, 1.42, 0.95))
+	EventBus.request_spawn_fx.emit("pfx_dash_haste", dash_start_pos + dash_dir * 26.0, 1.15, dash_dir.angle(), Color(1.12, 1.28, 1.48, 0.96))
 	AudioMgr.play_sfx("slash", -5.0, 0.15)
+
+
+func trigger_ultimate() -> bool:
+	if is_dead or not GameState.consume_ultimate():
+		return false
+	invuln_timer = maxf(invuln_timer, 0.60)
+	EventBus.ultimate_activated.emit(GameState.hero_id, global_position)
+	return true
+
+
+## 极限冲刺无敌帧内擦弹/穿攻击判定触发精准闪避奖励
+func try_trigger_perfect_dodge(threat_pos: Vector2) -> bool:
+	if is_dead or dash_iframe_timer <= 0.0 or _perfect_dodge_cd > 0.0:
+		return false
+	_perfect_dodge_cd = 0.85 if GameState.has_rule("dodge_mirror_burst") else 1.20
+	GameState.perfect_dodges += 1
+	GameState.add_ultimate_energy(14.0)
+
+	# 成就神器【镜影残羽】：精准闪避爆发 4 道必暴穿透影刃
+	if GameState.has_rule("dodge_mirror_burst"):
+		var b_dmg := (38.0 + GameState.wave * 9.0) * GameState.get_damage_mult() * GameState.get_crit_dmg()
+		for k in range(4):
+			var spec := ProjectileSpec.make_player(
+				global_position, Vector2.RIGHT.rotated(k * (PI * 0.5) + PI * 0.25),
+				780.0, b_dmg, true, "songhai", ["artifact", "perfect_dodge", "src:perfect_dodge"],
+				3 + GameState.get_bonus_pierce(), "fx_f2_phoenixfire", 1.15, 22.0, Color(0.85, 1.85, 2.2)
+			)
+			EventBus.request_spawn_projectile.emit(spec)
+
+	# 立即返还 50% 冲刺充能（满额则直接回 1 层）
+	var cd := GameState.get_dash_cooldown()
+	if dash_charges < max_dash_charges:
+		dash_recharge_timer += cd * 0.50
+		if dash_recharge_timer >= cd:
+			dash_recharge_timer -= cd
+			dash_charges = mini(max_dash_charges, dash_charges + 1)
+			if dash_charges >= max_dash_charges:
+				dash_recharge_timer = 0.0
+			dash_ready_pulse = 0.42
+			EventBus.dash_charge_ready.emit(dash_charges, max_dash_charges)
+
+	var fac := str(hero_data.get("faction", "lyonar"))
+	var dmg := (28.0 + GameState.wave * 6.0) * GameState.get_damage_mult()
+	EventBus.request_aoe_damage.emit(
+		global_position,
+		155.0 * GameState.get_area_mult(),
+		dmg,
+		fac,
+		["perfect_dodge", "src:perfect_dodge"],
+		220.0,
+		1 if fac == "vanar" else 0,
+		0.35
+	)
+	EventBus.request_spawn_fx.emit("pfx_dash_burst", global_position, 1.55, 0.0, Color(0.75, 1.65, 2.0, 0.95))
+	EventBus.request_spawn_sparks.emit(threat_pos, Color(0.65, 1.65, 2.0), 12, 260.0)
+	EventBus.request_floating_text.emit(global_position, "✦ 精准闪避！+能量", Color("#7de8ff"), 1.32)
+	EventBus.request_hit_stop.emit(0.042)
+	EventBus.request_screen_shake.emit(6.5, 0.14)
+	AudioMgr.play_sfx("gold", 0.5, 0.10)
+	EventBus.perfect_dodge_triggered.emit(global_position)
+	EventBus.stats_changed.emit()
+	return true
 
 
 func _tick_360_facing(delta: float) -> void:
@@ -351,7 +431,12 @@ func _update_visuals(is_frenzy: bool) -> void:
 
 
 func take_damage(raw_damage: float) -> void:
-	if is_dead or invuln_timer > 0.0:
+	if is_dead:
+		return
+	if dash_iframe_timer > 0.0:
+		try_trigger_perfect_dodge(global_position)
+		return
+	if invuln_timer > 0.0:
 		return
 	var mitigated := maxf(1.0, raw_damage - GameState.get_armor())
 	var had_shield := GameState.shield > 0.0

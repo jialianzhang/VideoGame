@@ -1,0 +1,21 @@
+{
+  "id": "pfx_divine_shield",
+  "source": "holy/divine-shield",
+  "cell_w": 74,
+  "cell_h": 76,
+  "cols": 7,
+  "rows": 6,
+  "count": 38,
+  "fps": 18,
+  "loop": true,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 1.9,
+  "scale_mult": 1.05,
+  "offset_x": 0,
+  "offset_y": -6,
+  "pivot_u": 0.5,
+  "pivot_v": 0.5789
+}

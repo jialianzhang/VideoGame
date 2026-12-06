@@ -42,9 +42,11 @@ func refresh() -> void:
 		v.add_theme_constant_override("separation", 3)
 		rh.add_child(v)
 
-		var head_txt := "%s 阵营  (%d / 6)%s" % [
+		var native_tag := " · 主将+1" if GameState.inventory.hero_faction == fac else ""
+		var head_txt := "%s 阵营  (%d / 6)%s%s" % [
 			syn.get("name", fac),
 			cnt,
+			native_tag,
 			("  [已激活 %d 阶]" % active_t) if active_t > 0 else "",
 		]
 		v.add_child(UIWidgets.make_label(head_txt, 15, col if cnt > 0 else Color("#6e7994")))

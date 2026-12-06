@@ -1,0 +1,21 @@
+{
+  "id": "pfx_proj_holy",
+  "source": "projectiles/laser-bolt",
+  "cell_w": 112,
+  "cell_h": 29,
+  "cols": 2,
+  "rows": 6,
+  "count": 12,
+  "fps": 26,
+  "loop": true,
+  "additive": false,
+  "has_light": true,
+  "mode": "directional",
+  "impact_time": 0,
+  "glow_boost": 2.1,
+  "scale_mult": 1.1,
+  "offset_x": -31,
+  "offset_y": 0.5,
+  "pivot_u": 0.7768,
+  "pivot_v": 0.4828
+}

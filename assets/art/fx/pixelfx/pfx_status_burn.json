@@ -1,0 +1,21 @@
+{
+  "id": "pfx_status_burn",
+  "source": "fire/spirit-flame",
+  "cell_w": 76,
+  "cell_h": 99,
+  "cols": 8,
+  "rows": 6,
+  "count": 42,
+  "fps": 16,
+  "loop": true,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 2,
+  "scale_mult": 0.85,
+  "offset_x": 0,
+  "offset_y": -8.5,
+  "pivot_u": 0.5,
+  "pivot_v": 0.5859
+}

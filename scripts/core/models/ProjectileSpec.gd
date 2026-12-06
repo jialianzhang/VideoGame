@@ -18,6 +18,11 @@ var scale: float = -1.0  # <= 0 时由 CombatProjectile 按敌我默认缩放
 var radius: float = -1.0  # <= 0 时由 CombatProjectile 按敌我默认半径
 var lifetime: float = 2.8
 var color: Color = Color(1.35, 1.35, 1.35)
+var homing: bool = false
+var explode_radius: float = 0.0
+var spawns_creep: bool = false
+var mythic_singularity: bool = false
+var burst_id: int = 0
 
 
 static func make_enemy(

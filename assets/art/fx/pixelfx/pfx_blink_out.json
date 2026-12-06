@@ -1,0 +1,21 @@
+{
+  "id": "pfx_blink_out",
+  "source": "arcane/blink-out",
+  "cell_w": 117,
+  "cell_h": 88,
+  "cols": 4,
+  "rows": 5,
+  "count": 18,
+  "fps": 28,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 2.2,
+  "scale_mult": 1.15,
+  "offset_x": -9.5,
+  "offset_y": -6,
+  "pivot_u": 0.5812,
+  "pivot_v": 0.5682
+}

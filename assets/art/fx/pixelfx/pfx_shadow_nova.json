@@ -1,0 +1,21 @@
+{
+  "id": "pfx_shadow_nova",
+  "source": "shadow/dark-explosion",
+  "cell_w": 251,
+  "cell_h": 222,
+  "cols": 6,
+  "rows": 7,
+  "count": 40,
+  "fps": 24,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0.16,
+  "glow_boost": 2.15,
+  "scale_mult": 1.25,
+  "offset_x": -0.5,
+  "offset_y": -46,
+  "pivot_u": 0.502,
+  "pivot_v": 0.7072
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pfx_dagger_flurry",
+  "source": "melee/dagger-flurry",
+  "cell_w": 116,
+  "cell_h": 89,
+  "cols": 5,
+  "rows": 5,
+  "count": 25,
+  "fps": 30,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "directional",
+  "impact_time": 0,
+  "glow_boost": 1.95,
+  "scale_mult": 1.15,
+  "offset_x": 10,
+  "offset_y": -5.5,
+  "pivot_u": 0.4138,
+  "pivot_v": 0.5618
+}

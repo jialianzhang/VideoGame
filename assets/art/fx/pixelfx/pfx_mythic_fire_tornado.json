@@ -1,0 +1,21 @@
+{
+  "id": "pfx_mythic_fire_tornado",
+  "source": "fire/fire-tornado",
+  "cell_w": 112,
+  "cell_h": 146,
+  "cols": 7,
+  "rows": 5,
+  "count": 31,
+  "fps": 22,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 2.1,
+  "scale_mult": 1.35,
+  "offset_x": 0,
+  "offset_y": -59,
+  "pivot_u": 0.5,
+  "pivot_v": 0.9041
+}

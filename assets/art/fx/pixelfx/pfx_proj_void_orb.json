@@ -1,0 +1,21 @@
+{
+  "id": "pfx_proj_void_orb",
+  "source": "shadow/void-orb",
+  "cell_w": 137,
+  "cell_h": 139,
+  "cols": 8,
+  "rows": 7,
+  "count": 51,
+  "fps": 18,
+  "loop": true,
+  "additive": false,
+  "has_light": true,
+  "mode": "billboard",
+  "impact_time": 0,
+  "glow_boost": 1.95,
+  "scale_mult": 0.95,
+  "offset_x": 2.5,
+  "offset_y": 8.5,
+  "pivot_u": 0.4818,
+  "pivot_v": 0.4388
+}

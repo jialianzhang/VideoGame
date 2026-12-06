@@ -1,0 +1,21 @@
+{
+  "id": "pfx_aurora_beam",
+  "source": "arcane/arcane-beam",
+  "cell_w": 233,
+  "cell_h": 87,
+  "cols": 3,
+  "rows": 8,
+  "count": 22,
+  "fps": 26,
+  "loop": false,
+  "additive": false,
+  "has_light": true,
+  "mode": "directional",
+  "impact_time": 0,
+  "glow_boost": 2.25,
+  "scale_mult": 1.2,
+  "offset_x": 102.5,
+  "offset_y": -4.5,
+  "pivot_u": 0.0601,
+  "pivot_v": 0.5517
+}

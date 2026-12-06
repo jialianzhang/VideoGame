@@ -142,7 +142,8 @@ func tick(delta: float, player: PlayerActor) -> void:
 					_trigger()
 		elif charge > 0.0:
 			charge = maxf(0.0, charge - delta * 0.65)
-	queue_redraw()
+	if is_visible_in_tree():
+		queue_redraw()
 
 
 func _trigger() -> void:
@@ -214,6 +215,14 @@ func _trigger_biome_rune() -> void:
 			EventBus.request_spawn_fx.emit(_biome_def.rune_trigger_fx, global_position, 2.2, 0.0, Color(0.95, 1.45, 1.75))
 			EventBus.request_screen_shake.emit(8.0, 0.2)
 			EventBus.request_floating_text.emit(global_position + Vector2(0, -72), "凛冬符阵！极寒新星瞬冻敌群", Color("#7de8ff"), 1.38)
+		"rift_core":
+			GameState.add_shield(24.0)
+			GameState.apply_buff(TempBuffState.ASTRAL_RESONANCE, 6.0)
+			EventBus.request_aoe_damage.emit(global_position, 340.0 * area_mult, (42.0 + GameState.wave * 9.0) * dmg_mult, "lyonar", ["rune", "astral"], 240.0, 2, 0.20)
+			EventBus.request_spawn_fx.emit(_biome_def.rune_trigger_fx, global_position, 1.85, 0.0, Color(0.85, 1.35, 1.75))
+			EventBus.request_spawn_ground_scar.emit(global_position, "holy", 210.0, Color(0.75, 0.95, 1.0, 0.72))
+			EventBus.request_screen_shake.emit(9.0, 0.22)
+			EventBus.request_floating_text.emit(global_position + Vector2(0, -72), "星穹共鸣！全属性爆发 +24盾", Color("#8ff4ff"), 1.42)
 	AudioMgr.play_sfx(_biome_def.rune_sfx, 0.5)
 
 

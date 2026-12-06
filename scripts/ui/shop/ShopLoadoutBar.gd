@@ -8,12 +8,13 @@ signal sell_requested(slot_idx: int)
 
 var _equipped_box: HBoxContainer
 var _artifacts_grid: HFlowContainer
+var _pending_sell_idx: int = -1
 
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 12)
 
-	add_child(UIWidgets.make_label("已装备法术槽（1★-3★ 自动二合一 · 3★-5★ 喂同名卡或升星残页突破）", 17, Color("#d2dcf5")))
+	add_child(UIWidgets.make_label("已装备法术槽（同名专槽升星 · 4★+1 羁绊 · 5★+2 羁绊）", 16, Color("#d2dcf5")))
 
 	_equipped_box = HBoxContainer.new()
 	_equipped_box.add_theme_constant_override("separation", 10)
@@ -33,6 +34,7 @@ func _ready() -> void:
 
 
 func refresh() -> void:
+	_pending_sell_idx = -1
 	_rebuild_equipped_slots()
 	_rebuild_artifacts_grid()
 
@@ -91,7 +93,7 @@ func _build_spell_slot_card(slot: SpellSlot, idx: int) -> PanelContainer:
 		pb.value = float(slot.xp)
 		sv.add_child(pb)
 
-		var xp_txt := "充能 %d/%d (%s)" % [slot.xp, req_xp, "冲5★神话" if slot.tier == 4 else "冲4★觉醒"]
+		var xp_txt := "充能 %d/%d (%s)" % [slot.xp, req_xp, "冲5★神话" if slot.tier == 4 else ("冲4★觉醒" if slot.tier == 3 else "冲3★")]
 		sv.add_child(UIWidgets.make_label(xp_txt, 11, Color("#ff99ff") if slot.tier == 4 else UIPalette.ACCENT_GOLD, HORIZONTAL_ALIGNMENT_CENTER))
 	elif slot.tier >= 5:
 		sv.add_child(UIWidgets.make_label("✦ 满阶神话大招已解锁", 11, Color("#ff85ff"), HORIZONTAL_ALIGNMENT_CENTER))
@@ -104,7 +106,8 @@ func _build_spell_slot_card(slot: SpellSlot, idx: int) -> PanelContainer:
 	act_h.add_theme_constant_override("separation", 6)
 	sv.add_child(act_h)
 
-	if req_xp > 0:
+	var can_shard := GameState.inventory.can_use_shard_on(idx)
+	if can_shard:
 		var shard_btn := Button.new()
 		shard_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		shard_btn.custom_minimum_size = Vector2(0, 28)
@@ -118,13 +121,22 @@ func _build_spell_slot_card(slot: SpellSlot, idx: int) -> PanelContainer:
 		act_h.add_child(shard_btn)
 
 	var sell_btn := Button.new()
-	sell_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL if req_xp == 0 else Control.SIZE_SHRINK_END
-	sell_btn.custom_minimum_size = Vector2(54, 28)
+	sell_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL if not can_shard else Control.SIZE_SHRINK_END
+	sell_btn.custom_minimum_size = Vector2(58, 28)
 	sell_btn.text = "售出"
 	sell_btn.add_theme_font_size_override("font_size", 12)
-	sell_btn.tooltip_text = "售出返还 60% 灵珠（至少保留 1 个法术）"
+	sell_btn.tooltip_text = "售出返还 60% 灵珠（3★以上需二次点击确认）"
 	sell_btn.disabled = GameState.spell_slots.size() <= 1
-	sell_btn.pressed.connect(func(): sell_requested.emit(idx))
+	sell_btn.pressed.connect(func():
+		if slot.tier >= 3 and _pending_sell_idx != idx:
+			_pending_sell_idx = idx
+			sell_btn.text = "确认?"
+			sell_btn.add_theme_stylebox_override("normal", UIHelper.make_box(Color("#661a24"), UIPalette.ACCENT_DANGER, 1, 5, 4))
+			AudioMgr.play_sfx("ui_hover", -2.0)
+			return
+		_pending_sell_idx = -1
+		sell_requested.emit(idx)
+	)
 	act_h.add_child(sell_btn)
 	return card
 
@@ -147,15 +159,26 @@ func _rebuild_artifacts_grid() -> void:
 		_artifacts_grid.add_child(UIWidgets.make_label("尚未购买被动神器", 16, Color("#596480")))
 		return
 
+	# 同名可叠加神器合并计数展示（×2 / ×3）
+	var counts: Dictionary = {}
+	var order: Array[String] = []
 	for aid in GameState.artifacts:
+		if not counts.has(aid):
+			counts[aid] = 0
+			order.append(aid)
+		counts[aid] = int(counts[aid]) + 1
+
+	for aid in order:
 		var art := DataDB.get_artifact(aid)
+		var stack_n := int(counts[aid])
 		var p := PanelContainer.new()
 		p.add_theme_stylebox_override("panel", UIHelper.make_box(Color("#171e30"), UIPalette.rarity_color(str(art.get("rarity", "common"))), 1, 8, 6))
-		p.tooltip_text = "%s\n%s" % [art.get("name", ""), art.get("desc", "")]
+		p.tooltip_text = "%s%s\n%s" % [art.get("name", ""), (" ×%d" % stack_n) if stack_n > 1 else "", art.get("desc", "")]
 
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 6)
 		p.add_child(h)
 		h.add_child(UIWidgets.make_icon_rect(SpriteLoader.get_texture(str(art.get("icon", ""))), Vector2(30, 30)))
-		h.add_child(UIWidgets.make_label(str(art.get("name", "")), 14))
+		var lbl_txt := "%s ×%d" % [art.get("name", ""), stack_n] if stack_n > 1 else str(art.get("name", ""))
+		h.add_child(UIWidgets.make_label(lbl_txt, 14))
 		_artifacts_grid.add_child(p)
