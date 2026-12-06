@@ -1,0 +1,14 @@
+{
+  "id": "pfx_proj_shadow",
+  "source": "projectiles/plasma-shot",
+  "cell_w": 123,
+  "cell_h": 54,
+  "cols": 10,
+  "rows": 2,
+  "count": 14,
+  "fps": 18,
+  "loop": true,
+  "additive": false,
+  "offset_x": -34.5,
+  "offset_y": 0
+}

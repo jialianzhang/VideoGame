@@ -1,0 +1,46 @@
+{
+  "id": "boss_shinkagezendo",
+  "cell_w": 130,
+  "cell_h": 130,
+  "cols": 16,
+  "rows": 6,
+  "foot_y": 114,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 14,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "run": {
+      "start": 28,
+      "count": 6,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 34,
+      "count": 38,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 72,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 75,
+      "count": 15,
+      "fps": 12.0,
+      "loop": false
+    }
+  }
+}

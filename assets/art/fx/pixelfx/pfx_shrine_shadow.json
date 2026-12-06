@@ -1,0 +1,14 @@
+{
+  "id": "pfx_shrine_shadow",
+  "source": "arcane/mana-burst",
+  "cell_w": 184,
+  "cell_h": 146,
+  "cols": 10,
+  "rows": 3,
+  "count": 25,
+  "fps": 22,
+  "loop": false,
+  "additive": false,
+  "offset_x": 8,
+  "offset_y": -29
+}

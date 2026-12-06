@@ -1,0 +1,46 @@
+{
+  "id": "f1_backlinearcher",
+  "cell_w": 120,
+  "cell_h": 120,
+  "cols": 16,
+  "rows": 5,
+  "foot_y": 104,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 12,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 12,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "run": {
+      "start": 26,
+      "count": 8,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 34,
+      "count": 24,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 58,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 61,
+      "count": 15,
+      "fps": 12.0,
+      "loop": false
+    }
+  }
+}

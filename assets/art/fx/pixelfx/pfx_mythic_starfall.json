@@ -1,0 +1,14 @@
+{
+  "id": "pfx_mythic_starfall",
+  "source": "arcane/star-fall",
+  "cell_w": 168,
+  "cell_h": 153,
+  "cols": 10,
+  "rows": 3,
+  "count": 25,
+  "fps": 22,
+  "loop": false,
+  "additive": true,
+  "offset_x": -11,
+  "offset_y": -55.5
+}

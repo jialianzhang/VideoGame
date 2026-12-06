@@ -1,0 +1,14 @@
+{
+  "id": "pfx_boss_ice_burst",
+  "source": "ice/frost-nova",
+  "cell_w": 253,
+  "cell_h": 133,
+  "cols": 10,
+  "rows": 3,
+  "count": 24,
+  "fps": 22,
+  "loop": false,
+  "additive": false,
+  "offset_x": -0.5,
+  "offset_y": -26.5
+}

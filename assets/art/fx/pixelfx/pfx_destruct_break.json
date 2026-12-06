@@ -1,0 +1,14 @@
+{
+  "id": "pfx_destruct_break",
+  "source": "impacts/blunt-hit",
+  "cell_w": 88,
+  "cell_h": 78,
+  "cols": 10,
+  "rows": 2,
+  "count": 14,
+  "fps": 24,
+  "loop": false,
+  "additive": false,
+  "offset_x": -3,
+  "offset_y": -5
+}

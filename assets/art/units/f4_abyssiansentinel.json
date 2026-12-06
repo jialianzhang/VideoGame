@@ -1,0 +1,46 @@
+{
+  "id": "f4_abyssiansentinel",
+  "cell_w": 130,
+  "cell_h": 130,
+  "cols": 16,
+  "rows": 7,
+  "foot_y": 114,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 27,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 27,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "run": {
+      "start": 41,
+      "count": 8,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 49,
+      "count": 23,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 72,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 75,
+      "count": 31,
+      "fps": 12.0,
+      "loop": false
+    }
+  }
+}

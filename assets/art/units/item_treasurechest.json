@@ -1,0 +1,28 @@
+{
+  "id": "item_treasurechest",
+  "cell_w": 80,
+  "cell_h": 80,
+  "cols": 16,
+  "rows": 2,
+  "foot_y": 54,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 12,
+      "fps": 10.0,
+      "loop": true
+    },
+    "open": {
+      "start": 12,
+      "count": 15,
+      "fps": 10.0,
+      "loop": false
+    },
+    "run": {
+      "start": 0,
+      "count": 12,
+      "fps": 10.0,
+      "loop": true
+    }
+  }
+}

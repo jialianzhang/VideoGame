@@ -1,0 +1,12 @@
+[
+  {"wave": 1,  "duration": 25, "spawn_interval": 1.25, "batch": 2, "max_alive": 18, "hp_scale": 1.00, "pool": [["sentinel", 6], ["amu", 4]]},
+  {"wave": 2,  "duration": 30, "spawn_interval": 1.10, "batch": 2, "max_alive": 24, "hp_scale": 1.18, "pool": [["sentinel", 5], ["amu", 4], ["phantom", 3]]},
+  {"wave": 3,  "duration": 35, "spawn_interval": 1.00, "batch": 3, "max_alive": 30, "hp_scale": 1.38, "pool": [["sentinel", 4], ["phantom", 3], ["archer", 3], ["amu", 2]]},
+  {"wave": 4,  "duration": 40, "spawn_interval": 0.92, "batch": 3, "max_alive": 36, "hp_scale": 1.62, "pool": [["sentinel", 3], ["phantom", 3], ["archer", 3], ["rhyno", 2]]},
+  {"wave": 5,  "duration": 45, "spawn_interval": 1.60, "batch": 2, "max_alive": 22, "hp_scale": 1.75, "boss": "boss_shinkagezendo", "pool": [["amu", 4], ["phantom", 3], ["archer", 2]]},
+  {"wave": 6,  "duration": 40, "spawn_interval": 0.80, "batch": 4, "max_alive": 46, "hp_scale": 2.05, "pool": [["sentinel", 4], ["amu", 4], ["azurite_lion", 3], ["whistler", 2], ["rhyno", 1]]},
+  {"wave": 7,  "duration": 45, "spawn_interval": 0.74, "batch": 4, "max_alive": 54, "hp_scale": 2.38, "pool": [["phantom", 4], ["azurite_lion", 3], ["archer", 3], ["whistler", 3], ["rhyno", 2]]},
+  {"wave": 8,  "duration": 45, "spawn_interval": 0.70, "batch": 4, "max_alive": 58, "hp_scale": 2.75, "pool": [["sentinel", 3], ["azurite_lion", 3], ["whistler", 3], ["rhyno", 3], ["abomination", 2]]},
+  {"wave": 9,  "duration": 50, "spawn_interval": 0.62, "batch": 5, "max_alive": 68, "hp_scale": 3.15, "pool": [["phantom", 4], ["azurite_lion", 4], ["whistler", 3], ["rhyno", 3], ["abomination", 3]]},
+  {"wave": 10, "duration": 65, "spawn_interval": 1.55, "batch": 3, "max_alive": 30, "hp_scale": 3.20, "boss": "boss_borealjuggernaut", "pool": [["rhyno", 3], ["whistler", 3], ["phantom", 3], ["abomination", 2]]}
+]

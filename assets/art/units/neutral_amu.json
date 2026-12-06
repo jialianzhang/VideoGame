@@ -1,0 +1,46 @@
+{
+  "id": "neutral_amu",
+  "cell_w": 100,
+  "cell_h": 100,
+  "cols": 16,
+  "rows": 6,
+  "foot_y": 81,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 14,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "run": {
+      "start": 28,
+      "count": 8,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 36,
+      "count": 25,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 61,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 64,
+      "count": 19,
+      "fps": 12.0,
+      "loop": false
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pfx_rune_abyssian",
+  "source": "arcane/rune-circle",
+  "cell_w": 116,
+  "cell_h": 88,
+  "cols": 10,
+  "rows": 4,
+  "count": 32,
+  "fps": 10,
+  "loop": true,
+  "additive": true,
+  "offset_x": 0,
+  "offset_y": -24
+}

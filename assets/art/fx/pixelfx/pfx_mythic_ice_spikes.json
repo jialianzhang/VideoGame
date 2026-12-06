@@ -1,0 +1,14 @@
+{
+  "id": "pfx_mythic_ice_spikes",
+  "source": "ice/ice-spikes",
+  "cell_w": 250,
+  "cell_h": 102,
+  "cols": 10,
+  "rows": 3,
+  "count": 24,
+  "fps": 22,
+  "loop": false,
+  "additive": false,
+  "offset_x": 106,
+  "offset_y": -35
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pfx_shrine_heal",
+  "source": "holy/heal-aoe",
+  "cell_w": 232,
+  "cell_h": 106,
+  "cols": 10,
+  "rows": 3,
+  "count": 26,
+  "fps": 20,
+  "loop": false,
+  "additive": true,
+  "offset_x": 0,
+  "offset_y": -22
+}

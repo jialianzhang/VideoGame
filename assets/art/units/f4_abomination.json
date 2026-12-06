@@ -1,0 +1,40 @@
+{
+  "id": "f4_abomination",
+  "cell_w": 140,
+  "cell_h": 140,
+  "cols": 16,
+  "rows": 5,
+  "foot_y": 125,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 33,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 33,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "run": {
+      "start": 47,
+      "count": 8,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 55,
+      "count": 20,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 75,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pfx_hit_spark",
+  "source": "impacts/hit-spark",
+  "cell_w": 109,
+  "cell_h": 71,
+  "cols": 9,
+  "rows": 1,
+  "count": 9,
+  "fps": 28,
+  "loop": false,
+  "additive": false,
+  "offset_x": 25.5,
+  "offset_y": -1.5
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pfx_cross_slash",
+  "source": "melee/double-slash",
+  "cell_w": 118,
+  "cell_h": 99,
+  "cols": 10,
+  "rows": 2,
+  "count": 15,
+  "fps": 26,
+  "loop": false,
+  "additive": false,
+  "offset_x": 17,
+  "offset_y": -10.5
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pfx_ice_shatter",
+  "source": "ice/ice-shatter",
+  "cell_w": 179,
+  "cell_h": 103,
+  "cols": 10,
+  "rows": 2,
+  "count": 17,
+  "fps": 24,
+  "loop": false,
+  "additive": false,
+  "offset_x": 39.5,
+  "offset_y": -13.5
+}

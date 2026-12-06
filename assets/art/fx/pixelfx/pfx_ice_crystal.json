@@ -1,0 +1,14 @@
+{
+  "id": "pfx_ice_crystal",
+  "source": "ice/ice-crystal",
+  "cell_w": 53,
+  "cell_h": 74,
+  "cols": 10,
+  "rows": 3,
+  "count": 30,
+  "fps": 12,
+  "loop": true,
+  "additive": false,
+  "offset_x": 0.5,
+  "offset_y": -1
+}

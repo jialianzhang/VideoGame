@@ -1,0 +1,40 @@
+{
+  "id": "f2_deathphantom",
+  "cell_w": 80,
+  "cell_h": 80,
+  "cols": 16,
+  "rows": 3,
+  "foot_y": 64,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 14,
+      "count": 14,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 28,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 31,
+      "count": 16,
+      "fps": 12.0,
+      "loop": false
+    },
+    "run": {
+      "start": 0,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    }
+  }
+}

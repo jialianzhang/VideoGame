@@ -1,0 +1,14 @@
+{
+  "id": "pfx_portal_abyssian",
+  "source": "spawn/spawn-portal",
+  "cell_w": 196,
+  "cell_h": 131,
+  "cols": 10,
+  "rows": 3,
+  "count": 23,
+  "fps": 24,
+  "loop": false,
+  "additive": false,
+  "offset_x": 4,
+  "offset_y": -37.5
+}

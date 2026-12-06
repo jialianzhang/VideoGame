@@ -1,0 +1,46 @@
+{
+  "id": "f3_lavastormobelysk",
+  "cell_w": 100,
+  "cell_h": 100,
+  "cols": 16,
+  "rows": 5,
+  "foot_y": 85,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 14,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 28,
+      "count": 17,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 45,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 48,
+      "count": 25,
+      "fps": 12.0,
+      "loop": false
+    },
+    "run": {
+      "start": 0,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    }
+  }
+}

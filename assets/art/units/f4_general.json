@@ -1,0 +1,46 @@
+{
+  "id": "f4_general",
+  "cell_w": 80,
+  "cell_h": 80,
+  "cols": 16,
+  "rows": 4,
+  "foot_y": 64,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 11,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 11,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "run": {
+      "start": 25,
+      "count": 8,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 33,
+      "count": 12,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 45,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 48,
+      "count": 10,
+      "fps": 12.0,
+      "loop": false
+    }
+  }
+}

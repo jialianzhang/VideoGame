@@ -1,0 +1,14 @@
+{
+  "id": "pfx_mythic_black_hole",
+  "source": "shadow/black-hole",
+  "cell_w": 171,
+  "cell_h": 129,
+  "cols": 10,
+  "rows": 4,
+  "count": 32,
+  "fps": 12,
+  "loop": true,
+  "additive": false,
+  "offset_x": 2.5,
+  "offset_y": 12.5
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pfx_brazier_lyonar",
+  "source": "fire/brazier",
+  "cell_w": 108,
+  "cell_h": 136,
+  "cols": 10,
+  "rows": 3,
+  "count": 30,
+  "fps": 12,
+  "loop": true,
+  "additive": false,
+  "offset_x": 0,
+  "offset_y": -58
+}

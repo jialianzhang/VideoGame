@@ -1,0 +1,14 @@
+{
+  "id": "pfx_shield_block",
+  "source": "impacts/shield-block",
+  "cell_w": 117,
+  "cell_h": 87,
+  "cols": 10,
+  "rows": 2,
+  "count": 16,
+  "fps": 24,
+  "loop": false,
+  "additive": true,
+  "offset_x": 42.5,
+  "offset_y": -2.5
+}

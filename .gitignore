@@ -1,0 +1,24 @@
+# Godot 4 缓存与自动生成文件
+.godot/
+.import/
+*.translation
+
+# 导出与打包产物
+export_presets.cfg
+builds/
+export/
+
+# 临时、编辑器与系统文件
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+node_modules/
+
+# 外部开源参考项目与离线构建缓存（不纳入当前仓库）
+Duelyst/
+tools/.cache/

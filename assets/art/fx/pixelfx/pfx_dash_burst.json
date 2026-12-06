@@ -1,0 +1,14 @@
+{
+  "id": "pfx_dash_burst",
+  "source": "impacts/heavy-landing",
+  "cell_w": 140,
+  "cell_h": 46,
+  "cols": 10,
+  "rows": 2,
+  "count": 15,
+  "fps": 26,
+  "loop": false,
+  "additive": false,
+  "offset_x": -5,
+  "offset_y": -3
+}

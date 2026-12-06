@@ -1,0 +1,126 @@
+{
+  "lyonar": {
+    "name": "圣光金殿",
+    "tileset": "res://assets/art/arena/tileset_lyonar.png",
+    "sigil": "res://assets/art/arena/sigil_lyonar.png",
+    "crest": "res://assets/art/crests/lyonar.png",
+    "pillar_unit": "f3_obelyskgoldenflame",
+    "brazier_fx": "pfx_brazier_lyonar",
+    "portal_fx": "pfx_portal_lyonar",
+    "void_bg": "#07080e",
+    "trim": [1.45, 1.18, 0.48, 0.88],
+    "light": "#ffd87a",
+    "mote": [1.35, 1.18, 0.58, 0.52],
+    "mote_kind": "gold_dust",
+    "portal": [1.6, 1.25, 0.45, 1.0],
+    "rune": {
+      "title": "圣盾符阵",
+      "color": "#ffd166",
+      "rune_fx": "pfx_rune_lyonar",
+      "trigger_fx": "pfx_shrine_holy",
+      "sfx": "holy"
+    },
+    "destructible": {
+      "name": "圣光金瓮",
+      "tex": "res://assets/art/arena/destructible_lyonar.png",
+      "color": "#ffd166",
+      "fx_tint": [1.5, 1.32, 0.72, 1.0],
+      "sfx": "gold",
+      "break_fx": "pfx_destruct_break",
+      "break_scale": 1.25
+    }
+  },
+  "songhai": {
+    "name": "绯红忍庭",
+    "tileset": "res://assets/art/arena/tileset_songhai.png",
+    "sigil": "res://assets/art/arena/sigil_songhai.png",
+    "crest": "res://assets/art/crests/songhai.png",
+    "pillar_unit": "f3_lavastormobelysk",
+    "brazier_fx": "pfx_brazier_songhai",
+    "portal_fx": "pfx_portal_songhai",
+    "void_bg": "#0a0508",
+    "trim": [1.52, 0.48, 0.54, 0.88],
+    "light": "#ff826c",
+    "mote": [1.45, 0.58, 0.65, 0.54],
+    "mote_kind": "petal",
+    "portal": [1.7, 0.42, 0.52, 1.0],
+    "rune": {
+      "title": "影刃符阵",
+      "color": "#ff5e62",
+      "rune_fx": "pfx_rune_songhai",
+      "trigger_fx": "pfx_shrine_frenzy",
+      "sfx": "slash"
+    },
+    "destructible": {
+      "name": "绯红灯笼坛",
+      "tex": "res://assets/art/arena/destructible_songhai.png",
+      "color": "#ff6b6b",
+      "fx_tint": [1.6, 0.68, 0.65, 1.0],
+      "sfx": "slash",
+      "break_fx": "pfx_destruct_break",
+      "break_scale": 1.25
+    }
+  },
+  "abyssian": {
+    "name": "暗影深渊",
+    "tileset": "res://assets/art/arena/tileset_abyssian.png",
+    "sigil": "res://assets/art/arena/sigil_abyssian.png",
+    "crest": "res://assets/art/crests/abyssian.png",
+    "pillar_unit": "f3_plague_totem",
+    "brazier_fx": "pfx_brazier_abyssian",
+    "portal_fx": "pfx_portal_abyssian",
+    "void_bg": "#06040b",
+    "trim": [1.22, 0.58, 1.72, 0.88],
+    "light": "#ca82ff",
+    "mote": [1.25, 0.65, 1.75, 0.52],
+    "mote_kind": "wisp",
+    "portal": [1.45, 0.52, 1.9, 1.0],
+    "rune": {
+      "title": "噬影符阵",
+      "color": "#c77dff",
+      "rune_fx": "pfx_rune_abyssian",
+      "trigger_fx": "pfx_shrine_shadow",
+      "sfx": "shadow"
+    },
+    "destructible": {
+      "name": "裂隙暗晶",
+      "tex": "res://assets/art/arena/destructible_abyssian.png",
+      "color": "#c77dff",
+      "fx_tint": [1.45, 0.72, 1.75, 1.0],
+      "sfx": "shadow",
+      "break_fx": "pfx_destruct_break",
+      "break_scale": 1.25
+    }
+  },
+  "vanar": {
+    "name": "极寒冰原",
+    "tileset": "res://assets/art/arena/tileset_vanar.png",
+    "sigil": "res://assets/art/arena/sigil_vanar.png",
+    "crest": "res://assets/art/crests/vanar.png",
+    "pillar_unit": "boss_crystal",
+    "brazier_fx": "pfx_brazier_vanar",
+    "portal_fx": "pfx_portal_vanar",
+    "void_bg": "#040811",
+    "trim": [0.58, 1.42, 1.82, 0.88],
+    "light": "#78e4ff",
+    "mote": [0.82, 1.42, 1.85, 0.56],
+    "mote_kind": "snow",
+    "portal": [0.65, 1.48, 1.95, 1.0],
+    "rune": {
+      "title": "凛冬符阵",
+      "color": "#56ccf2",
+      "rune_fx": "pfx_rune_vanar",
+      "trigger_fx": "pfx_boss_ice_burst",
+      "sfx": "frost"
+    },
+    "destructible": {
+      "name": "极寒冰簇",
+      "tex": "res://assets/art/arena/destructible_vanar.png",
+      "color": "#70e4ff",
+      "fx_tint": [0.72, 1.48, 1.85, 1.0],
+      "sfx": "frost",
+      "break_fx": "pfx_ice_shatter",
+      "break_scale": 0.95
+    }
+  }
+}

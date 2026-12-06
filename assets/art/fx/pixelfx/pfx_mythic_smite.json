@@ -1,0 +1,14 @@
+{
+  "id": "pfx_mythic_smite",
+  "source": "holy/smite",
+  "cell_w": 184,
+  "cell_h": 176,
+  "cols": 10,
+  "rows": 3,
+  "count": 25,
+  "fps": 24,
+  "loop": false,
+  "additive": false,
+  "offset_x": 0,
+  "offset_y": -60
+}

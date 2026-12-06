@@ -1,0 +1,14 @@
+{
+  "id": "pfx_proj_frost",
+  "source": "projectiles/plasma-shot",
+  "cell_w": 114,
+  "cell_h": 55,
+  "cols": 10,
+  "rows": 2,
+  "count": 14,
+  "fps": 18,
+  "loop": true,
+  "additive": false,
+  "offset_x": -30,
+  "offset_y": 0.5
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pfx_shrine_holy",
+  "source": "holy/holy-pillar",
+  "cell_w": 192,
+  "cell_h": 228,
+  "cols": 10,
+  "rows": 3,
+  "count": 26,
+  "fps": 20,
+  "loop": false,
+  "additive": true,
+  "offset_x": 0,
+  "offset_y": -80
+}

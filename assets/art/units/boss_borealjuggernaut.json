@@ -1,0 +1,46 @@
+{
+  "id": "boss_borealjuggernaut",
+  "cell_w": 120,
+  "cell_h": 120,
+  "cols": 16,
+  "rows": 6,
+  "foot_y": 105,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 16,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 16,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "run": {
+      "start": 30,
+      "count": 8,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 38,
+      "count": 26,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 64,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 67,
+      "count": 21,
+      "fps": 12.0,
+      "loop": false
+    }
+  }
+}

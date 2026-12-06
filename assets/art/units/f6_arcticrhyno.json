@@ -1,0 +1,46 @@
+{
+  "id": "f6_arcticrhyno",
+  "cell_w": 100,
+  "cell_h": 100,
+  "cols": 16,
+  "rows": 4,
+  "foot_y": 84,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 10,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 10,
+      "count": 8,
+      "fps": 10.0,
+      "loop": true
+    },
+    "run": {
+      "start": 18,
+      "count": 8,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 26,
+      "count": 17,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 43,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 46,
+      "count": 14,
+      "fps": 12.0,
+      "loop": false
+    }
+  }
+}

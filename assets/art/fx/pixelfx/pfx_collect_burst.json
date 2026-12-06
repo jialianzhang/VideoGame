@@ -1,0 +1,14 @@
+{
+  "id": "pfx_collect_burst",
+  "source": "pickups/collect-burst",
+  "cell_w": 78,
+  "cell_h": 87,
+  "cols": 10,
+  "rows": 2,
+  "count": 15,
+  "fps": 24,
+  "loop": false,
+  "additive": true,
+  "offset_x": 3,
+  "offset_y": -19.5
+}

@@ -1,0 +1,265 @@
+class_name CombatResolver
+extends RefCounted
+
+## 战斗物理与伤害结算子系统
+## 负责敌群防重叠推挤、弹道命中判定、AoE 伤害结算、暗影地砖占位检测及神话黑洞牵引结算。
+
+var ground_fields: Array = []
+var black_holes: Array[Dictionary] = []
+var projectiles: Array = []
+
+var _field_layer: Node2D
+var _proj_layer: Node2D
+var _orb_system: OrbLootSystem
+
+
+func setup(field_layer: Node2D, proj_layer: Node2D, orb_system: OrbLootSystem) -> void:
+	_field_layer = field_layer
+	_proj_layer = proj_layer
+	_orb_system = orb_system
+
+
+func clear() -> void:
+	ground_fields.clear()
+	black_holes.clear()
+	projectiles.clear()
+	GameState.active_creep_count = 0
+
+
+func prune_invalid() -> void:
+	ground_fields = ground_fields.filter(func(f): return is_instance_valid(f))
+	projectiles = projectiles.filter(func(p): return is_instance_valid(p))
+	GameState.active_creep_count = ground_fields.size()
+
+
+func spawn_creep(pos: Vector2, rad: float, dmg: float, dur: float) -> void:
+	if ground_fields.size() >= GameConstants.MAX_GROUND_FIELDS:
+		var oldest: Node = ground_fields.pop_front()
+		if is_instance_valid(oldest):
+			oldest.queue_free()
+	var gf := GroundField.new()
+	_field_layer.add_child(gf)
+	gf.setup(pos, rad, dmg, dur)
+	ground_fields.append(gf)
+
+
+func spawn_black_hole(pos: Vector2, rad: float, dmg: float, dur: float) -> void:
+	if black_holes.size() >= GameConstants.MAX_BLACK_HOLES:
+		var oldest: Dictionary = black_holes.pop_front()
+		var old_spr: Variant = oldest.get("sprite", null)
+		if is_instance_valid(old_spr):
+			old_spr.queue_free()
+	var spr := SpriteLoader.make_fx_sprite(
+		"pfx_mythic_black_hole",
+		clampf(rad / 120.0, 1.35, 2.3),
+		Color(1.25, 1.0, 1.45, 0.94),
+		true
+	)
+	if spr:
+		spr.position = pos
+		_field_layer.add_child(spr)
+		spr.play("play")
+	black_holes.append({
+		"pos": pos,
+		"radius": rad,
+		"damage": dmg,
+		"life": dur,
+		"max_life": dur,
+		"tick": 0.12,
+		"sprite": spr,
+	})
+
+
+func spawn_projectile(spec: ProjectileSpec) -> void:
+	var proj := CombatProjectile.new()
+	_proj_layer.add_child(proj)
+	proj.setup(spec)
+	projectiles.append(proj)
+
+
+func break_destructible(d: ArenaDestructible, player: PlayerActor) -> void:
+	if not is_instance_valid(d) or d.is_broken:
+		return
+	var drop_pos := d.global_position
+	var res := d.shatter(player)
+	if res.is_empty():
+		return
+	_orb_system.spawn_orb_burst(
+		drop_pos,
+		int(res.get("orb_count", 2)),
+		int(res.get("orb_value", 6)),
+		90.0,
+		195.0
+	)
+
+
+func update_black_holes(
+	delta: float,
+	enemies: Array,
+	destructibles: Array,
+	player: PlayerActor,
+	is_active_fn: Callable
+) -> void:
+	for i in range(black_holes.size() - 1, -1, -1):
+		var bh := black_holes[i]
+		bh["life"] = float(bh["life"]) - delta
+		var spr: Variant = bh.get("sprite", null)
+		if float(bh["life"]) <= 0.0:
+			if is_instance_valid(spr):
+				spr.queue_free()
+			black_holes.remove_at(i)
+			continue
+		if float(bh["life"]) < 0.55 and is_instance_valid(spr):
+			spr.modulate.a = clampf(float(bh["life"]) / 0.55, 0.0, 1.0)
+
+		var bh_pos: Vector2 = bh["pos"]
+		var bh_rad := float(bh["radius"])
+		for e_raw in enemies:
+			if not is_instance_valid(e_raw):
+				continue
+			var e: EnemyActor = e_raw
+			if e.is_dead or e.is_boss:
+				continue
+			var to_c := bh_pos - e.global_position
+			var dist := to_c.length()
+			if dist > 18.0 and dist <= bh_rad * 1.25:
+				var pull_mult := 0.55 if e.is_elite else 1.0
+				e.position += (to_c / dist) * 215.0 * pull_mult * delta
+
+		bh["tick"] = float(bh["tick"]) - delta
+		if float(bh["tick"]) <= 0.0:
+			bh["tick"] = 0.42
+			apply_aoe_damage(
+				bh_pos, bh_rad * 0.9, float(bh["damage"]),
+				"abyssian", ["mythic", "black_hole", "dot"], 0.0, 0, 0.12,
+				enemies, destructibles, player, is_active_fn
+			)
+			if not is_active_fn.call():
+				return
+
+
+func update_creep_occupancy(player: PlayerActor, enemies: Array) -> void:
+	player.standing_on_creep = false
+	for f in ground_fields:
+		if is_instance_valid(f) and player.global_position.distance_squared_to(f.global_position) <= f.radius * f.radius:
+			player.standing_on_creep = true
+			break
+
+	for e in enemies:
+		if not is_instance_valid(e) or e.is_dead:
+			continue
+		e.on_creep = false
+		for f in ground_fields:
+			if is_instance_valid(f) and e.global_position.distance_squared_to(f.global_position) <= f.radius * f.radius:
+				e.on_creep = true
+				break
+
+
+func separate_enemies(delta: float, enemies: Array) -> void:
+	var count := enemies.size()
+	for i in range(count):
+		var a_raw: Variant = enemies[i]
+		if not is_instance_valid(a_raw):
+			continue
+		var a: EnemyActor = a_raw
+		if a.is_dead:
+			continue
+		for j in range(i + 1, count):
+			var b_raw: Variant = enemies[j]
+			if not is_instance_valid(b_raw):
+				continue
+			var b: EnemyActor = b_raw
+			if b.is_dead:
+				continue
+			var diff := a.position - b.position
+			var min_dist := (a.radius + b.radius) * 0.80
+			var d2 := diff.length_squared()
+			if d2 > 0.001 and d2 < min_dist * min_dist:
+				var d := sqrt(d2)
+				var push := (diff / d) * (min_dist - d) * 3.0 * delta
+				if not a.is_boss:
+					a.position += push
+				if not b.is_boss:
+					b.position -= push
+
+
+func resolve_projectiles(
+	player: PlayerActor,
+	enemies: Array,
+	destructibles: Array,
+	is_active_fn: Callable
+) -> void:
+	var active_bounds := GameConstants.ARENA_RECT.grow(80.0)
+	for p_raw in projectiles:
+		if not is_instance_valid(p_raw):
+			continue
+		var p: CombatProjectile = p_raw
+		if p.is_queued_for_deletion():
+			continue
+		if not active_bounds.has_point(p.position):
+			p.queue_free()
+			continue
+
+		if p.is_enemy:
+			if is_instance_valid(player) and not player.is_dead:
+				if p.position.distance_to(player.position + Vector2(0, -24)) <= p.radius + 22.0:
+					player.take_damage(p.damage)
+					p.queue_free()
+		else:
+			# 玩家弹道可顺带击碎可破坏遗物，且不消耗穿透次数
+			for d_raw in destructibles:
+				if not is_instance_valid(d_raw):
+					continue
+				var d: ArenaDestructible = d_raw
+				if not d.is_broken and p.position.distance_to(d.global_position + Vector2(0, -14)) <= p.radius + d.radius:
+					break_destructible(d, player)
+
+			for e_raw in enemies:
+				if not is_instance_valid(e_raw):
+					continue
+				var e: EnemyActor = e_raw
+				if e.is_dead or p.has_hit(e.get_instance_id()):
+					continue
+				if p.position.distance_to(e.position + Vector2(0, -26)) <= p.radius + e.radius:
+					e.take_damage(p.damage, p.is_crit, p.faction, p.tags, p.velocity, 80.0, p.frost_stacks)
+					if not is_active_fn.call():
+						return
+					if p.mark_hit(e.get_instance_id()):
+						break
+
+
+func apply_aoe_damage(
+	pos: Vector2,
+	rad: float,
+	damage: float,
+	faction: String,
+	tags: Array,
+	knockback: float,
+	frost_stacks: int,
+	bonus_crit: float,
+	enemies: Array,
+	destructibles: Array,
+	player: PlayerActor,
+	is_active_fn: Callable
+) -> void:
+	for d_raw in destructibles:
+		if not is_instance_valid(d_raw):
+			continue
+		var d: ArenaDestructible = d_raw
+		if not d.is_broken and d.global_position.distance_to(pos) <= rad + d.radius:
+			break_destructible(d, player)
+
+	var no_crit := tags.has("no_crit")
+	var crit_chance := 0.0 if no_crit else clampf(GameState.get_crit_chance() + bonus_crit, 0.0, 0.95)
+	for e_raw in enemies:
+		if not is_instance_valid(e_raw):
+			continue
+		var e: EnemyActor = e_raw
+		if e.is_dead:
+			continue
+		if e.global_position.distance_to(pos) <= rad + e.radius * 0.65:
+			var is_crit := (not no_crit) and (randf() < crit_chance)
+			var final_dmg := damage * (GameState.get_crit_dmg() if is_crit else 1.0)
+			e.take_damage(final_dmg, is_crit, faction, tags, e.global_position - pos, knockback, frost_stacks)
+			if not is_active_fn.call():
+				return

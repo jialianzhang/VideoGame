@@ -1,0 +1,254 @@
+[
+  {
+    "id": "holy_slash",
+    "name": "圣辉斩",
+    "faction": "lyonar",
+    "pattern": "melee_arc",
+    "icon": "res://assets/art/icons/icon_f1_aegisbarrier.png",
+    "fx_id": "fx_f1_bbs_roar",
+    "sfx": "holy",
+    "range": 245,
+    "desc": "向最近敌人挥出金色圣光斩击，命中时为自身补充圣盾。",
+    "awakening_desc": "【★★★★ 觉醒】斩击同时引爆大范围金色圣光冲击波！",
+    "mythic_desc": "【★★★★★ 神话】目标点降下天罚圣裁光锤，造成巨额神圣爆破并额外+18圣盾！",
+    "tiers": [
+      {"tier": 1, "damage": 22,  "cooldown": 1.35, "radius": 122, "shield_gain": 2,  "cost": 16},
+      {"tier": 2, "damage": 38,  "cooldown": 1.20, "radius": 138, "shield_gain": 4,  "cost": 34},
+      {"tier": 3, "damage": 64,  "cooldown": 1.05, "radius": 156, "shield_gain": 7,  "cost": 72},
+      {"tier": 4, "damage": 115, "cooldown": 0.88, "radius": 182, "shield_gain": 12, "cost": 150},
+      {"tier": 5, "damage": 195, "cooldown": 0.72, "radius": 215, "shield_gain": 20, "cost": 280}
+    ]
+  },
+  {
+    "id": "dawn_beam",
+    "name": "黎明光束",
+    "faction": "lyonar",
+    "pattern": "projectile",
+    "icon": "res://assets/art/icons/icon_f1_beamshock.png",
+    "fx_id": "fx_f1_casterprojectile",
+    "sfx": "holy",
+    "range": 680,
+    "proj_speed": 720,
+    "desc": "发射高穿透金色光箭，贯通整排敌人。",
+    "awakening_desc": "【★★★★ 觉醒】升级为三联扇形超级穿透光束齐射！",
+    "mythic_desc": "【★★★★★ 神话】五联星耀贯通齐射，并在目标点引爆广域圣雷震爆！",
+    "tiers": [
+      {"tier": 1, "damage": 18,  "cooldown": 1.25, "pierce": 2,  "count": 1, "cost": 18},
+      {"tier": 2, "damage": 32,  "cooldown": 1.12, "pierce": 3,  "count": 1, "cost": 38},
+      {"tier": 3, "damage": 54,  "cooldown": 0.98, "pierce": 5,  "count": 2, "cost": 78},
+      {"tier": 4, "damage": 94,  "cooldown": 0.82, "pierce": 8,  "count": 3, "cost": 160},
+      {"tier": 5, "damage": 160, "cooldown": 0.66, "pierce": 12, "count": 5, "cost": 300}
+    ]
+  },
+  {
+    "id": "sun_bloom",
+    "name": "旭日绽放",
+    "faction": "lyonar",
+    "pattern": "self_aoe",
+    "icon": "res://assets/art/icons/icon_f1_blessing.png",
+    "fx_id": "fx_f1_sunbloom",
+    "sfx": "holy",
+    "range": 300,
+    "desc": "在自身周围引爆金色日轮，击退敌群并回复生命值。",
+    "awakening_desc": "【★★★★ 觉醒】追加一次超大范围二段日冕耀斑爆破！",
+    "mythic_desc": "【★★★★★ 神话】三段光轮爆发并在敌群降下天降星陨阵轰炸！",
+    "tiers": [
+      {"tier": 1, "damage": 26,  "cooldown": 2.40, "radius": 162, "heal": 2,  "knockback": 175, "cost": 20},
+      {"tier": 2, "damage": 46,  "cooldown": 2.15, "radius": 186, "heal": 4,  "knockback": 210, "cost": 42},
+      {"tier": 3, "damage": 78,  "cooldown": 1.90, "radius": 214, "heal": 6,  "knockback": 245, "cost": 86},
+      {"tier": 4, "damage": 138, "cooldown": 1.60, "radius": 250, "heal": 10, "knockback": 300, "cost": 175},
+      {"tier": 5, "damage": 235, "cooldown": 1.32, "radius": 295, "heal": 16, "knockback": 360, "cost": 320}
+    ]
+  },
+  {
+    "id": "cross_slash",
+    "name": "十字裂斩",
+    "faction": "songhai",
+    "pattern": "target_aoe",
+    "icon": "res://assets/art/icons/icon_f2_cobrastrike.png",
+    "fx_id": "fx_crossslash",
+    "sfx": "slash",
+    "range": 370,
+    "bonus_crit": 0.18,
+    "desc": "锁敌瞬发十字斩击，自带 +18% 暴击率。",
+    "awakening_desc": "【★★★★ 觉醒】瞬发双重十字交叉连斩并迸射范围剑气！",
+    "mythic_desc": "【★★★★★ 神话】追加必暴绯红血月重斩裂地，高额处决大片敌群！",
+    "tiers": [
+      {"tier": 1, "damage": 20,  "cooldown": 1.05, "radius": 94,  "cost": 16},
+      {"tier": 2, "damage": 35,  "cooldown": 0.92, "radius": 108, "cost": 34},
+      {"tier": 3, "damage": 60,  "cooldown": 0.80, "radius": 124, "cost": 72},
+      {"tier": 4, "damage": 108, "cooldown": 0.66, "radius": 148, "cost": 150},
+      {"tier": 5, "damage": 186, "cooldown": 0.54, "radius": 178, "cost": 280}
+    ]
+  },
+  {
+    "id": "phoenix_dart",
+    "name": "凤凰火镖",
+    "faction": "songhai",
+    "pattern": "projectile",
+    "icon": "res://assets/art/icons/icon_f2_crimsoncoil.png",
+    "fx_id": "fx_f2_phoenixfire",
+    "sfx": "slash",
+    "range": 650,
+    "proj_speed": 800,
+    "bonus_crit": 0.10,
+    "desc": "高频齐射多枚炽焰飞镖，专克高速与远程怪。",
+    "awakening_desc": "【★★★★ 觉醒】暴雨齐射 7 枚大扇面穿透炽焰飞镖！",
+    "mythic_desc": "【★★★★★ 神话】9 枚烈焰飞镖齐射，同时在目标处引爆灼天烈焰天柱！",
+    "tiers": [
+      {"tier": 1, "damage": 13,  "cooldown": 1.00, "pierce": 1, "count": 2, "cost": 18},
+      {"tier": 2, "damage": 22,  "cooldown": 0.90, "pierce": 1, "count": 3, "cost": 38},
+      {"tier": 3, "damage": 36,  "cooldown": 0.80, "pierce": 2, "count": 4, "cost": 78},
+      {"tier": 4, "damage": 64,  "cooldown": 0.68, "pierce": 3, "count": 7, "cost": 160},
+      {"tier": 5, "damage": 110, "cooldown": 0.56, "pierce": 5, "count": 9, "cost": 300}
+    ]
+  },
+  {
+    "id": "blade_storm",
+    "name": "剑刃风暴",
+    "faction": "songhai",
+    "pattern": "self_aoe",
+    "icon": "res://assets/art/icons/icon_f2_deathstrikeseal.png",
+    "fx_id": "fx_bladestorm",
+    "sfx": "slash",
+    "range": 280,
+    "bonus_crit": 0.12,
+    "desc": "贴身旋风连斩周围所有敌人并小幅击退。",
+    "awakening_desc": "【★★★★ 觉醒】旋风同时向外环发射 6 道绯红斩波！",
+    "mythic_desc": "【★★★★★ 神话】向外环狂射 12 道绯红穿透斩波并伴随血月重斩爆裂！",
+    "tiers": [
+      {"tier": 1, "damage": 18,  "cooldown": 1.30, "radius": 148, "knockback": 130, "cost": 20},
+      {"tier": 2, "damage": 32,  "cooldown": 1.15, "radius": 170, "knockback": 160, "cost": 42},
+      {"tier": 3, "damage": 54,  "cooldown": 1.00, "radius": 192, "knockback": 195, "cost": 86},
+      {"tier": 4, "damage": 96,  "cooldown": 0.84, "radius": 226, "knockback": 240, "cost": 175},
+      {"tier": 5, "damage": 168, "cooldown": 0.68, "radius": 268, "knockback": 295, "cost": 320}
+    ]
+  },
+  {
+    "id": "shadow_creep",
+    "name": "暗影蔓延",
+    "faction": "abyssian",
+    "pattern": "ground_zone",
+    "icon": "res://assets/art/icons/icon_f4_creepingtendrils.png",
+    "fx_id": "fx_shadowcreep",
+    "sfx": "shadow",
+    "range": 520,
+    "desc": "在目标脚下召唤暗影地砖，持续灼烧踏入的敌群。",
+    "awakening_desc": "【★★★★ 觉醒】一次呈三角阵连铺 3 块巨型暗影地砖！",
+    "mythic_desc": "【★★★★★ 神话】五芒星铺设 5 块暗影地砖，并在中心开启持续聚怪绞杀的暗影黑洞！",
+    "tiers": [
+      {"tier": 1, "damage": 10, "cooldown": 2.10, "radius": 82,  "duration": 6.0, "cost": 16},
+      {"tier": 2, "damage": 18, "cooldown": 1.85, "radius": 96,  "duration": 6.5, "cost": 34},
+      {"tier": 3, "damage": 31, "cooldown": 1.60, "radius": 110, "duration": 7.5, "cost": 72},
+      {"tier": 4, "damage": 58, "cooldown": 1.32, "radius": 128, "duration": 8.5, "cost": 150},
+      {"tier": 5, "damage": 98, "cooldown": 1.08, "radius": 148, "duration": 9.5, "cost": 280}
+    ]
+  },
+  {
+    "id": "shadow_nova",
+    "name": "噬魂新星",
+    "faction": "abyssian",
+    "pattern": "target_aoe",
+    "icon": "res://assets/art/icons/icon_f4_aphoticdrain.png",
+    "fx_id": "fx_f4_shadownova",
+    "sfx": "shadow",
+    "range": 500,
+    "creep_bonus_mult": 0.45,
+    "desc": "在敌群中引爆暗影冲击，对暗影地砖上的敌人额外 +45% 伤害。",
+    "awakening_desc": "【★★★★ 觉醒】原位追加一次超大范围深渊坍缩二段爆破！",
+    "mythic_desc": "【★★★★★ 神话】引爆后原位生成吞噬黑洞强力拉扯周围敌群并持续坍缩处决！",
+    "tiers": [
+      {"tier": 1, "damage": 24,  "cooldown": 1.75, "radius": 120, "cost": 18},
+      {"tier": 2, "damage": 42,  "cooldown": 1.55, "radius": 138, "cost": 38},
+      {"tier": 3, "damage": 72,  "cooldown": 1.38, "radius": 158, "cost": 78},
+      {"tier": 4, "damage": 126, "cooldown": 1.18, "radius": 184, "cost": 160},
+      {"tier": 5, "damage": 218, "cooldown": 0.96, "radius": 220, "cost": 300}
+    ]
+  },
+  {
+    "id": "curse_of_agony",
+    "name": "苦痛诅咒",
+    "faction": "abyssian",
+    "pattern": "projectile",
+    "icon": "res://assets/art/icons/icon_f4_breathoftheunborn.png",
+    "fx_id": "fx_f4_curseofagony",
+    "sfx": "shadow",
+    "range": 580,
+    "proj_speed": 610,
+    "spawns_creep_on_kill": true,
+    "desc": "发射诅咒暗球，击杀敌人时必定留下一块暗影地砖。",
+    "awakening_desc": "【★★★★ 觉醒】三联诅咒暗球齐射并在目标点直接生成暗影地砖！",
+    "mythic_desc": "【★★★★★ 神话】五联诅咒齐射并在目标点降下深渊星陨阵轰炸 + 双重暗影蔓延！",
+    "tiers": [
+      {"tier": 1, "damage": 21,  "cooldown": 1.30, "pierce": 1, "count": 1, "cost": 18},
+      {"tier": 2, "damage": 36,  "cooldown": 1.15, "pierce": 2, "count": 1, "cost": 38},
+      {"tier": 3, "damage": 62,  "cooldown": 1.00, "pierce": 2, "count": 2, "cost": 78},
+      {"tier": 4, "damage": 110, "cooldown": 0.84, "pierce": 4, "count": 3, "cost": 160},
+      {"tier": 5, "damage": 188, "cooldown": 0.68, "pierce": 6, "count": 5, "cost": 300}
+    ]
+  },
+  {
+    "id": "flash_freeze",
+    "name": "寒霜急冻",
+    "faction": "vanar",
+    "pattern": "target_aoe",
+    "icon": "res://assets/art/icons/icon_f6_ambush.png",
+    "fx_id": "f6_flashfreeze",
+    "sfx": "frost",
+    "range": 480,
+    "frost_stacks": 2,
+    "desc": "在目标位置降下急冻寒流，直接叠加 2 层霜寒迅速冻结敌群。",
+    "awakening_desc": "【★★★★ 觉醒】直接施加 3 层满霜寒，命中敌群瞬间全员冰封！",
+    "mythic_desc": "【★★★★★ 神话】冰封同时迸发长距极寒冰刺地裂波，贯穿并重创沿途冰封敌群！",
+    "tiers": [
+      {"tier": 1, "damage": 19,  "cooldown": 1.55, "radius": 110, "cost": 16},
+      {"tier": 2, "damage": 34,  "cooldown": 1.38, "radius": 126, "cost": 34},
+      {"tier": 3, "damage": 58,  "cooldown": 1.22, "radius": 146, "cost": 72},
+      {"tier": 4, "damage": 104, "cooldown": 1.02, "radius": 175, "cost": 150},
+      {"tier": 5, "damage": 182, "cooldown": 0.84, "radius": 212, "cost": 280}
+    ]
+  },
+  {
+    "id": "warbird_lance",
+    "name": "战鸟冰枪",
+    "faction": "vanar",
+    "pattern": "projectile",
+    "icon": "res://assets/art/icons/icon_f6_aspectofthefox.png",
+    "fx_id": "fx_f6_bbs_warbird",
+    "sfx": "frost",
+    "range": 670,
+    "proj_speed": 740,
+    "frost_stacks": 1,
+    "desc": "高速冰枪贯通敌阵并附加霜寒层数。",
+    "awakening_desc": "【★★★★ 觉醒】升级为五联极寒冰枪扇形齐射并叠加双倍霜寒！",
+    "mythic_desc": "【★★★★★ 神话】七联极寒冰枪暴雨齐射，并在目标点引爆满层冰刺寒霜爆裂！",
+    "tiers": [
+      {"tier": 1, "damage": 17,  "cooldown": 1.15, "pierce": 2, "count": 1, "cost": 18},
+      {"tier": 2, "damage": 30,  "cooldown": 1.02, "pierce": 3, "count": 2, "cost": 38},
+      {"tier": 3, "damage": 50,  "cooldown": 0.90, "pierce": 4, "count": 2, "cost": 78},
+      {"tier": 4, "damage": 90,  "cooldown": 0.76, "pierce": 6, "count": 5, "cost": 160},
+      {"tier": 5, "damage": 152, "cooldown": 0.62, "pierce": 9, "count": 7, "cost": 300}
+    ]
+  },
+  {
+    "id": "winters_wake",
+    "name": "凛冬苏醒",
+    "faction": "vanar",
+    "pattern": "self_aoe",
+    "icon": "res://assets/art/icons/icon_f6_aspectofthebear.png",
+    "fx_id": "f6_fx_winterswake",
+    "sfx": "frost",
+    "range": 300,
+    "frost_stacks": 2,
+    "desc": "释放大范围扩散寒环，击退近身敌人并叠加 2 层霜寒。",
+    "awakening_desc": "【★★★★ 觉醒】外圈追加广域二次极寒爆裂，全向击退并瞬间冰冻！",
+    "mythic_desc": "【★★★★★ 神话】左右双向同时迸发巨型冰刺地裂波，大范围冰封并击飞整屏敌群！",
+    "tiers": [
+      {"tier": 1, "damage": 23,  "cooldown": 2.20, "radius": 172, "knockback": 190, "cost": 20},
+      {"tier": 2, "damage": 40,  "cooldown": 1.98, "radius": 194, "knockback": 225, "cost": 42},
+      {"tier": 3, "damage": 68,  "cooldown": 1.75, "radius": 222, "knockback": 265, "cost": 86},
+      {"tier": 4, "damage": 122, "cooldown": 1.48, "radius": 260, "knockback": 320, "cost": 175},
+      {"tier": 5, "damage": 212, "cooldown": 1.22, "radius": 310, "knockback": 390, "cost": 320}
+    ]
+  }
+]

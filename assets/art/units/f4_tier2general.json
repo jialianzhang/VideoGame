@@ -1,0 +1,70 @@
+{
+  "id": "f4_tier2general",
+  "cell_w": 100,
+  "cell_h": 100,
+  "cols": 16,
+  "rows": 8,
+  "foot_y": 84,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 20,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 20,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "run": {
+      "start": 34,
+      "count": 8,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 42,
+      "count": 25,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 67,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 70,
+      "count": 20,
+      "fps": 12.0,
+      "loop": false
+    },
+    "cast": {
+      "start": 90,
+      "count": 15,
+      "fps": 10.0,
+      "loop": false
+    },
+    "castend": {
+      "start": 105,
+      "count": 4,
+      "fps": 10.0,
+      "loop": false
+    },
+    "castloop": {
+      "start": 109,
+      "count": 14,
+      "fps": 10.0,
+      "loop": false
+    },
+    "caststart": {
+      "start": 123,
+      "count": 4,
+      "fps": 10.0,
+      "loop": false
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pfx_crit_hit",
+  "source": "impacts/crit-hit",
+  "cell_w": 171,
+  "cell_h": 123,
+  "cols": 10,
+  "rows": 2,
+  "count": 15,
+  "fps": 26,
+  "loop": false,
+  "additive": true,
+  "offset_x": 15.5,
+  "offset_y": -6.5
+}

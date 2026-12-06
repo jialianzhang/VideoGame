@@ -1,0 +1,164 @@
+[
+  {
+    "id": "shadow_step_ring",
+    "name": "暗影行者之戒",
+    "rarity": "epic",
+    "cost": 38,
+    "icon": "res://assets/art/icons/artifact_f4_darkstonering.png",
+    "desc": "每次冲刺沿途生成 3 块暗影地砖（忍术 × 暗影联动）。",
+    "rule_flag": "dash_spawns_creep"
+  },
+  {
+    "id": "frost_corpse_box",
+    "name": "碎冰尸爆匣",
+    "rarity": "epic",
+    "cost": 42,
+    "icon": "res://assets/art/icons/artifact_f6_iceshatter.png",
+    "desc": "冻结状态的敌人死亡时，必定同时触发暗影尸爆（冰霜 × 暗影联动）。",
+    "rule_flag": "frozen_kill_corpse_explode"
+  },
+  {
+    "id": "crimson_crit_mask",
+    "name": "猩红暴击面具",
+    "rarity": "epic",
+    "cost": 40,
+    "icon": "res://assets/art/icons/artifact_f2_bloodleechmask.png",
+    "desc": "暗影地砖的持续伤害可以触发暴击，且联动忍术减 CD（暗影 × 忍术联动）。",
+    "rule_flag": "creep_can_crit"
+  },
+  {
+    "id": "frost_aegis_plate",
+    "name": "霜甲圣徽",
+    "rarity": "rare",
+    "cost": 34,
+    "icon": "res://assets/art/icons/artifact_f6_frostplate.png",
+    "desc": "拥有圣盾期间，每秒向近身敌人散发寒气叠加霜寒（圣光 × 冰霜联动）。",
+    "rule_flag": "shield_frost_aura"
+  },
+  {
+    "id": "sun_crit_prism",
+    "name": "耀阳棱镜",
+    "rarity": "rare",
+    "cost": 34,
+    "icon": "res://assets/art/icons/artifact_f1_dawnseye.png",
+    "desc": "任意法术触发暴击时，立刻回复 2 点圣盾值（忍术 × 圣光联动）。",
+    "rule_flag": "crit_grants_shield"
+  },
+  {
+    "id": "frost_blade_dance",
+    "name": "极寒刃舞",
+    "rarity": "rare",
+    "cost": 36,
+    "icon": "res://assets/art/icons/artifact_f6_frostbiter.png",
+    "desc": "释放任意冰霜法术时，额外向最近目标射出 2 枚炽焰飞镖（冰霜 × 忍术联动）。",
+    "rule_flag": "frost_cast_fires_darts"
+  },
+  {
+    "id": "soul_furnace",
+    "name": "灵魂熔炉",
+    "rarity": "rare",
+    "cost": 35,
+    "icon": "res://assets/art/icons/artifact_f4_soulgrimwar.png",
+    "desc": "场上每存在 1 块暗影地砖，全法术伤害 +5%（上限 +80%）。",
+    "rule_flag": "creep_scales_damage"
+  },
+  {
+    "id": "refract_spear",
+    "name": "折射长矛",
+    "rarity": "rare",
+    "cost": 32,
+    "icon": "res://assets/art/icons/artifact_f2_crescentspear.png",
+    "desc": "所有弹道法术穿透 +2，但基础伤害 -8%。",
+    "stats": {"bonus_pierce": 2, "damage_mult": -0.08}
+  },
+  {
+    "id": "overload_grimoire",
+    "name": "过载魔典",
+    "rarity": "epic",
+    "cost": 38,
+    "icon": "res://assets/art/icons/artifact_f4_hornofforsaken.png",
+    "desc": "全法术冷却速度 +32%，但最大生命值 -18%。",
+    "stats": {"haste": 0.32, "max_hp_mult": -0.18}
+  },
+  {
+    "id": "greed_banner",
+    "name": "贪婪战旗",
+    "rarity": "rare",
+    "cost": 28,
+    "icon": "res://assets/art/icons/artifact_f1_ironbanner.png",
+    "desc": "灵珠价值 +25%，每波商店前 2 次刷新免费。",
+    "stats": {"gold_mult": 0.25, "free_rerolls": 2}
+  },
+  {
+    "id": "arclyte_regalia",
+    "name": "圣光华服",
+    "rarity": "common",
+    "cost": 22,
+    "icon": "res://assets/art/icons/artifact_f1_arclyteregalia.png",
+    "desc": "最大生命值 +25，每波开局额外 +12 圣盾。",
+    "stats": {"max_hp": 25, "start_shield": 12}
+  },
+  {
+    "id": "phalanx_shield",
+    "name": "方阵重盾",
+    "rarity": "common",
+    "cost": 24,
+    "icon": "res://assets/art/icons/artifact_f1_shieldofphalanx.png",
+    "desc": "受到的伤害固定减少 2 点，最大生命 +15。",
+    "stats": {"armor": 2, "max_hp": 15}
+  },
+  {
+    "id": "cyclone_mask",
+    "name": "旋风假面",
+    "rarity": "common",
+    "cost": 24,
+    "icon": "res://assets/art/icons/artifact_f2_cyclonemask.png",
+    "desc": "暴击率 +10%，移速 +12%。",
+    "stats": {"crit_chance": 0.10, "speed_mult": 0.12}
+  },
+  {
+    "id": "gorehorn_mark",
+    "name": "血角印记",
+    "rarity": "common",
+    "cost": 26,
+    "icon": "res://assets/art/icons/artifact_f2_markgorehorn.png",
+    "desc": "暴击伤害倍率 +35%，全伤害 +8%。",
+    "stats": {"crit_dmg": 0.35, "damage_mult": 0.08}
+  },
+  {
+    "id": "ghost_azalea",
+    "name": "幽灵杜鹃",
+    "rarity": "common",
+    "cost": 25,
+    "icon": "res://assets/art/icons/artifact_f4_ghostazalea.png",
+    "desc": "全法术范围 +18%，暗影地砖持续时间 +2 秒。",
+    "stats": {"area_mult": 0.18, "creep_duration_bonus": 2.0}
+  },
+  {
+    "id": "snow_piercer",
+    "name": "破雪利刃",
+    "rarity": "common",
+    "cost": 24,
+    "icon": "res://assets/art/icons/artifact_f6_snowpiercer.png",
+    "desc": "全法术伤害 +16%，法术冷却速度 +8%。",
+    "stats": {"damage_mult": 0.16, "haste": 0.08}
+  },
+  {
+    "id": "magnet_talisman",
+    "name": "聚灵符石",
+    "rarity": "common",
+    "cost": 20,
+    "icon": "res://assets/art/icons/icon_f1_blessing.png",
+    "desc": "灵珠拾取吸附范围 +70%，移速 +8%。",
+    "stats": {"pickup_mult": 0.70, "speed_mult": 0.08}
+  },
+  {
+    "id": "swift_seal",
+    "name": "瞬影封印",
+    "rarity": "common",
+    "cost": 22,
+    "icon": "res://assets/art/icons/icon_f2_deathstrikeseal.png",
+    "desc": "冲刺冷却 -25%，法术冷却速度 +12%。",
+    "stats": {"dash_cdr": 0.25, "haste": 0.12}
+  }
+]

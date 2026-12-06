@@ -1,0 +1,14 @@
+{
+  "id": "pfx_portal_songhai",
+  "source": "spawn/spawn-portal",
+  "cell_w": 167,
+  "cell_h": 131,
+  "cols": 10,
+  "rows": 3,
+  "count": 23,
+  "fps": 24,
+  "loop": false,
+  "additive": false,
+  "offset_x": 2.5,
+  "offset_y": -37.5
+}

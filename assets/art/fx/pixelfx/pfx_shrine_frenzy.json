@@ -1,0 +1,14 @@
+{
+  "id": "pfx_shrine_frenzy",
+  "source": "fire/fire-ring",
+  "cell_w": 208,
+  "cell_h": 111,
+  "cols": 10,
+  "rows": 3,
+  "count": 26,
+  "fps": 22,
+  "loop": false,
+  "additive": false,
+  "offset_x": 0,
+  "offset_y": -19.5
+}

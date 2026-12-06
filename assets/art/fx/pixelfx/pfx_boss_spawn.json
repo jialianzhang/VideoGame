@@ -1,0 +1,14 @@
+{
+  "id": "pfx_boss_spawn",
+  "source": "shadow/dark-explosion",
+  "cell_w": 251,
+  "cell_h": 231,
+  "cols": 10,
+  "rows": 3,
+  "count": 28,
+  "fps": 22,
+  "loop": false,
+  "additive": false,
+  "offset_x": -0.5,
+  "offset_y": -41.5
+}

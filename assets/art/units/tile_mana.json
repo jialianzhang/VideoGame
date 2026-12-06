@@ -1,0 +1,22 @@
+{
+  "id": "tile_mana",
+  "cell_w": 40,
+  "cell_h": 40,
+  "cols": 2,
+  "rows": 1,
+  "foot_y": 36,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 2,
+      "fps": 10.0,
+      "loop": true
+    },
+    "run": {
+      "start": 0,
+      "count": 2,
+      "fps": 10.0,
+      "loop": true
+    }
+  }
+}

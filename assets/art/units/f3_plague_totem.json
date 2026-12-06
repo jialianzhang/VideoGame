@@ -1,0 +1,46 @@
+{
+  "id": "f3_plague_totem",
+  "cell_w": 100,
+  "cell_h": 100,
+  "cols": 16,
+  "rows": 5,
+  "foot_y": 84,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "breathing": {
+      "start": 14,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    },
+    "attack": {
+      "start": 28,
+      "count": 23,
+      "fps": 12.0,
+      "loop": false
+    },
+    "hit": {
+      "start": 51,
+      "count": 3,
+      "fps": 12.0,
+      "loop": false
+    },
+    "death": {
+      "start": 54,
+      "count": 22,
+      "fps": 12.0,
+      "loop": false
+    },
+    "run": {
+      "start": 0,
+      "count": 14,
+      "fps": 10.0,
+      "loop": true
+    }
+  }
+}

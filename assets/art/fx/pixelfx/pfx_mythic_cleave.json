@@ -1,0 +1,14 @@
+{
+  "id": "pfx_mythic_cleave",
+  "source": "melee/heavy-cleave",
+  "cell_w": 151,
+  "cell_h": 101,
+  "cols": 10,
+  "rows": 2,
+  "count": 19,
+  "fps": 24,
+  "loop": false,
+  "additive": false,
+  "offset_x": -18.5,
+  "offset_y": -18.5
+}

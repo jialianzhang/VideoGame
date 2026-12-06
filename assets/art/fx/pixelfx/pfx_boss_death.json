@@ -1,0 +1,14 @@
+{
+  "id": "pfx_boss_death",
+  "source": "explosions/plasma-explosion",
+  "cell_w": 206,
+  "cell_h": 190,
+  "cols": 10,
+  "rows": 3,
+  "count": 30,
+  "fps": 20,
+  "loop": false,
+  "additive": false,
+  "offset_x": -3,
+  "offset_y": 32
+}
